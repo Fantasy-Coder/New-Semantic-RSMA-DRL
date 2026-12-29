@@ -33,6 +33,7 @@ def load(extra=None,codec=None):
         for i,s in r['sensors'].items():
             if i=='0':continue
             car=cloud(s);T=car[0]
+            off=T[:2,3]  # Vehicle pose is defined even without nearby annotations.
             gt=np.rot90(np.load(io.BytesIO(bev.read(r['offline_labels'][i])))['arr_0']==10,2)
             x,y=np.meshgrid((np.arange(256)+.5)*.25-32,(np.arange(256)+.5)*.25-32,indexing='ij')
             valid=(x*x+y*y>=9)&(x*x+y*y<=30**2)
@@ -41,7 +42,6 @@ def load(extra=None,codec=None):
                 pred=np.zeros((5,256,256),bool)
                 if not 2.5<np.linalg.norm(p[:2]-T[:2,3])<36:continue
                 l=hits(car)
-                off=T[:2,3]
                 l=l-off
                 def rect(q):
                     return cv2.minAreaRect(q.astype('f'))

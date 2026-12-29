@@ -1,0 +1,44 @@
+base car: n, bits, fb, mean and quantiles [  11.56 5170.47    0.  ] [ 292.8 5336.  9016.8] box/hull [   0  130 3916] empty 29
+union, exclusive [8773.56190476 3040.07619048]
+feedback car: n, bits, fb, mean and quantiles [  11.63 5127.22  296.86] [ 292.8 5252.  8952. ] box/hull [   0  237 3834] empty 29
+union, exclusive [8867.04761905 3211.42857143]
+R1 0 [2735.56 8310.4  8310.4  8342.67] (array([32.26357,  4.2834 , 60.24374]), 16, 0)
+R2 Common 55.4148 [53.319 55.052 55.768 56.384 56.551] bits 10330 C/P/M/split 450 0 0 0
+R2 SDMA 55.7693 [53.859 55.541 56.311 56.545 56.591] bits 21083 C/P/M/split 0 394 0 0
+R2 Switch 55.7704 [53.86  55.546 56.31  56.545 56.591] bits 20632 C/P/M/split 95 298 0 0
+refined independent 8310.40219716664 mixed 0
+R2 RSMA 55.7877 [53.922 55.563 56.326 56.538 56.591] bits 20645 C/P/M/split 82 206 104 97
+refined independent 8342.7703739334 mixed 34
+R2 noFeedback 55.6756 [53.618 55.425 56.278 56.493 56.564] bits 20426 C/P/M/split 84 198 105 95
+RSMA minus Common (array([0.37295, 0.23304, 0.51286]), 20, 1)
+RSMA minus SDMA (array([ 0.01841, -0.00161,  0.03843]), 9, 3)
+RSMA minus Switch (array([ 0.01736, -0.00144,  0.03616]), 8, 2)
+RSMA minus noFeedback (array([0.11212, 0.01897, 0.20528]), 13, 8)
+R1 0.02 [2314.18 2823.86 2823.86 2823.86] (array([0., 0., 0.]), 0, 0)
+R2 Common 55.2431 [52.984 54.798 55.675 56.26  56.499] bits 10566 C/P/M/split 459 0 0 0
+R2 SDMA 52.1055 [47.458 50.899 53.067 54.222 54.881] bits 11583 C/P/M/split 0 509 0 0
+R2 Switch 55.2648 [52.984 54.821 55.726 56.296 56.497] bits 10631 C/P/M/split 445 13 0 0
+refined independent 2823.8588126886925 mixed 0
+R2 RSMA 55.1597 [52.756 54.696 55.753 56.162 56.432] bits 12842 C/P/M/split 151 10 288 204
+refined independent 3073.5494201278952 mixed 98
+R2 noFeedback 55.2817 [53.076 54.945 55.74  56.208 56.44 ] bits 12619 C/P/M/split 177 2 268 195
+RSMA minus Common (array([-0.08346, -0.22319,  0.05627]), 9, 12)
+RSMA minus SDMA (array([3.05415, 2.37763, 3.73066]), 21, 0)
+RSMA minus Switch (array([-0.10513, -0.2397 ,  0.02944]), 9, 12)
+RSMA minus noFeedback (array([-0.12207, -0.29939,  0.05525]), 10, 11)
+R1 0.04 [2268.77 2781.88 2781.88 2781.88] (array([0., 0., 0.]), 0, 0)
+R1 0.06 [2204.07 2802.33 2802.33 2802.33] (array([0., 0., 0.]), 0, 0)
+R1 0.08 [2204.74 2825.69 2825.69 2825.69] (array([0., 0., 0.]), 0, 0)
+R1 0.1 [2180.63 2881.37 2881.37 2881.37] (array([0., 0., 0.]), 0, 0)
+robust minus nominal (array([ 64.49969, -63.6388 , 192.63818]), 17, 4)
+R2 Common 55.1994 [52.972 54.755 55.609 56.192 56.469] bits 10611 C/P/M/split 464 0 0 0
+R2 SDMA 51.6905 [46.439 50.324 52.78  54.013 54.897] bits 11328 C/P/M/split 0 512 0 0
+R2 Switch 55.211 [52.972 54.769 55.641 56.19  56.483] bits 10691 C/P/M/split 443 19 0 0
+refined independent 2881.3656512129487 mixed 0
+R2 RSMA 55.1284 [52.877 54.689 55.467 56.205 56.404] bits 11714 C/P/M/split 248 15 202 124
+refined independent 2789.410884852571 mixed 55
+R2 noFeedback 55.1941 [52.783 54.831 55.655 56.237 56.464] bits 11659 C/P/M/split 242 8 212 134
+RSMA minus Common (array([-0.07106, -0.26525,  0.12314]), 12, 8)
+RSMA minus SDMA (array([3.43791, 2.62453, 4.25129]), 20, 1)
+RSMA minus Switch (array([-0.08265, -0.26125,  0.09595]), 11, 9)
+RSMA minus noFeedback (array([-0.06569, -0.30097,  0.16959]), 12, 9)

@@ -1,0 +1,38 @@
+Stage 3 Step 1 (fixed v2) — microMix, 40 dB SIC, 105 snaps / 21 train scenes
+
+=== Part A: Multiple-Access Baselines (Graded, NoFB-Rel, fair 2U-NOMA) ===
+policy    | meanIoU  | P10   | sentC/P    | rxC/P      | effC/P     | effC%  | sm/df   | outC/P 
+OMA-TDMA  |  51.404% | 39.07 |    0/9568  |    0/6937  |    0/6611  |   0.0% |   0/0   |   0/23 
+SDMA      |  51.278% | 38.46 |    0/9771  |    0/6757  |    0/6468  |   0.0% |   0/0   |   0/90 
+NOMA-2U   |  50.575% | 38.65 |    0/10159 |    0/7427  |    0/7177  |   0.0% |   0/0   |   0/33 
+Common    |  53.693% | 40.56 | 7685/0     | 11946/0     | 11583/0     | 100.0% |   0/0   |  50/0  
+Switch    |  53.889% | 40.98 | 6625/2270  | 10722/1644  | 10478/1573  |  86.9% |   0/42  |  45/16 
+RSMA      |  53.974% | 40.73 | 5743/4150  | 9269/2989  | 9089/2919  |  75.7% | 177/140 |  41/61 
+
+  Paired diffs vs RSMA (scene-level 95% CI):
+    RSMA - OMA-TDMA: +2.570 pp  95% CI [+1.870, +3.270]  (win=21/21)
+    RSMA - SDMA    : +2.696 pp  95% CI [+1.988, +3.404]  (win=21/21)
+    RSMA - NOMA-2U : +3.399 pp  95% CI [+2.537, +4.261]  (win=21/21)
+    RSMA - Common  : +0.280 pp  95% CI [-0.026, +0.586]  (win=12/21)
+    RSMA - Switch  : +0.084 pp  95% CI [-0.102, +0.271]  (win=12/21)
+  (Notes: rxC/P=payload bits decoded by intended recipient; effC/P=payload bits of COMPLETED records; sm/df=same-slot/cross-slot C+P completions)
+
+=== Part B: Semantic Ablations under RSMA (near15mIoU = representation-independent 3-15m ring) ===
+variant      | meanIoU  | near15m  | s1    s5    | sent/sn | eff/sn  | box/hull  | fb/car
+Full-2D-zlib |  48.652% |  54.675% | 45.40 51.22 |   10470 |   13002 |    0/2035 |     0b
+Box-Only     |  52.974% |  54.715% | 51.29 53.49 |    3573 |    3600 | 3938/0    |     0b
+Hull-Only    |  51.631% |  56.176% | 46.91 55.12 |    9466 |   12427 |    0/3185 |     0b
+Dist-Only    |  53.397% |  56.671% | 49.57 55.67 |    9993 |   13662 | 3722/3289 |     0b
+NoFB-NoRel   |  54.510% |  56.220% | 51.34 56.29 |   10054 |   13578 | 4274/2621 |     0b
+NoFB-Rel     |  53.974% |  57.094% | 51.13 55.55 |    9893 |   12008 | 3358/2345 |     0b
+FB-NoRel     |  54.656% |  56.615% | 51.80 56.35 |   10213 |   13101 | 4187/2482 |   296b
+FB-Rel       |  54.138% |  57.382% | 51.41 55.74 |   10047 |   11859 | 3201/2337 |   296b
+
+  Paired diffs vs NoFB-Rel (scene-level 95% CI, meanIoU / near15mIoU):
+    NoFB-Rel - Full-2D-zlib: IoU +5.322 [+4.148,+6.496] (21/21) | near15m +2.418 [+1.510,+3.327] (18/21)
+    NoFB-Rel - Box-Only    : IoU +1.000 [+0.749,+1.251] (20/21) | near15m +2.378 [+1.726,+3.031] (20/21)
+    NoFB-Rel - Hull-Only   : IoU +2.342 [+1.672,+3.013] (20/21) | near15m +0.918 [+0.431,+1.405] (16/21)
+    NoFB-Rel - Dist-Only   : IoU +0.576 [+0.203,+0.950] (16/21) | near15m +0.423 [+0.091,+0.755] (14/21)
+    NoFB-Rel - NoFB-NoRel  : IoU -0.537 [-0.741,-0.332] (2/21) | near15m +0.874 [+0.564,+1.185] (20/21)
+    NoFB-Rel - FB-Rel      : IoU -0.165 [-0.426,+0.096] (8/21) | near15m -0.288 [-0.595,+0.019] (7/21)
+    NoFB-NoRel - FB-NoRel  : IoU -0.146 [-0.350,+0.057] (10/21) | near15m -0.395 [-0.748,-0.043] (8/21)

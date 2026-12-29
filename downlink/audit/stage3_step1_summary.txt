@@ -1,0 +1,37 @@
+Stage 3 Step 1 — Unified MA Baselines & Semantic Ablations (microMix, 40 dB SIC, 105 snaps / 21 train scenes)
+
+=== Part A: Multiple-Access Baselines (graded semantic + feedback) ===
+policy     | meanIoU  | s1    s2    s3    s4    s5    | P10   | sentC/P     | dlvC/P      | dlvC%  | cross | outC/P 
+OMA-TDMA   |  51.658% | 46.60 50.36 52.72 53.92 54.68 | 39.96 |     0/9743  |     0/9287  |   0.0% |     0 |   0/21 
+SDMA       |  51.812% | 47.56 51.04 52.56 53.65 54.24 | 39.51 |     0/9810  |     0/9001  |   0.0% |     0 |   0/84 
+NOMA-2U    |  51.702% | 47.04 50.91 52.54 53.75 54.27 | 40.04 |     0/8666  |     0/8358  |   0.0% |     0 |   0/19 
+Common     |  53.884% | 51.08 53.28 54.38 55.13 55.55 | 39.80 |  7705/0     |  7705/0     | 100.0% |     0 |  49/0  
+Switch     |  54.047% | 51.14 53.50 54.62 55.27 55.70 | 41.06 |  6293/2747  |  6293/2558  |  71.1% |    75 |  39/19 
+RSMA       |  54.211% | 51.55 53.73 54.70 55.35 55.73 | 41.43 |  5392/4676  |  5388/4257  |  55.9% |   332 |  46/59 
+
+  Paired diffs vs RSMA (scene-level 95% CI):
+    RSMA - OMA-TDMA: +2.553 pp  95% CI [+1.849, +3.258]  (win=20/21)
+    RSMA - SDMA    : +2.400 pp  95% CI [+1.716, +3.083]  (win=19/21)
+    RSMA - NOMA-2U : +2.509 pp  95% CI [+1.858, +3.161]  (win=21/21)
+    RSMA - Common  : +0.327 pp  95% CI [+0.102, +0.553]  (win=15/21)
+    RSMA - Switch  : +0.164 pp  95% CI [+0.004, +0.325]  (win=13/21)
+  (Notes: OMA-TDMA is 1-user subset of SDMA; NOMA-2U is 2-user paired PD-NOMA with SIC check; Switch is internal mechanism ablation)
+
+=== Part B: Semantic Representation, Feature Importance & Feedback Ablations (under RSMA) ===
+variant      | meanIoU  | critIoU  | s1    s2    s3    s4    s5    | sent/sn | dlv/sn  | box/hull  | fb/car
+Full-2D-Pts  |  47.444% |  70.297% | 44.63 46.54 47.79 48.75 49.52 |   10578 |    9749 |    0/1714 |   296b
+Box-Only     |  53.055% |  76.410% | 51.77 53.22 53.42 53.43 53.43 |    3447 |    3350 | 3817/0    |   296b
+Hull-Only    |  51.660% |  75.195% | 46.93 50.11 52.24 53.89 55.13 |    9432 |    8985 |    0/3262 |   296b
+Graded-FB    |  54.211% |  77.395% | 51.55 53.73 54.70 55.35 55.73 |   10068 |    9645 | 3236/2305 |   296b
+Dist-Only    |  53.561% |  76.973% | 50.38 52.64 54.12 55.04 55.61 |   10231 |    9814 | 4948/2965 |   296b
+ET-NoRel     |  54.729% |  76.737% | 51.95 54.15 55.21 55.90 56.44 |   10185 |    9747 | 4225/2467 |   296b
+No-Feedback  |  54.016% |  77.465% | 51.12 53.38 54.59 55.30 55.69 |    9891 |    9371 | 3339/2378 |     0b
+
+  Paired diffs vs Graded-FB (scene-level 95% CI):
+    Graded-FB - Full-2D-Pts: +6.767 pp  95% CI [+5.201, +8.333]  (win=21/21)
+    Graded-FB - Box-Only   : +1.156 pp  95% CI [+0.882, +1.430]  (win=21/21)
+    Graded-FB - Hull-Only  : +2.551 pp  95% CI [+1.763, +3.339]  (win=19/21)
+    Graded-FB - Dist-Only  : +0.650 pp  95% CI [+0.217, +1.083]  (win=14/21)
+    Graded-FB - ET-NoRel   : -0.518 pp  95% CI [-0.723, -0.312]  (win=2/21)
+    Graded-FB - No-Feedback: +0.195 pp  95% CI [-0.012, +0.401]  (win=12/21)
+  (Notes: critIoU restricts pixels to union of objects with rel>=0.5 [CPA<=15m within 2s]; Full-2D-Pts uses 16+32*len(h) bits; fb/car=20*#objs)

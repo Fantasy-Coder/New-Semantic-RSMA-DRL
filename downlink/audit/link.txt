@@ -1,0 +1,9 @@
+noise dBm -114.44727494896694 horizontal m [13.7959 16.7009 77.8124] MRT rx dBm [-60.5367 -48.1832 -45.4449] MRT SNR [53.9106 66.2641 69.0024]
+mixed active private streams 266 SNR [12.7173 18.258  23.1372] SINR [ 9.013  15.149  20.4039] received C/P dB [39.7275 45.0529 49.1393]
+0 0 mix 98 C P total Switch delta% CI bits [1549.357 1524.192 3073.549 2823.859    8.842   23.898  475.483]
+0.01 0 mix 21 C P total Switch delta% CI bits [ 1.886620e+02  2.595970e+03  2.784632e+03  2.823859e+03 -1.389000e+00
+ -9.621500e+01  1.776200e+01]
+0 1e-05 mix 33 C P total Switch delta% CI bits [ 3.763690e+02  2.410466e+03  2.786835e+03  2.823859e+03 -1.311000e+00
+ -1.029600e+02  2.891300e+01]
+0 0.0001 mix 0 C P total Switch delta% CI bits [   0.    2823.859 2823.859 2823.859    0.       0.       0.   ]
+0 0.001 mix 0 C P total Switch delta% CI bits [   0.    2823.859 2823.859 2823.859    0.       0.       0.   ]

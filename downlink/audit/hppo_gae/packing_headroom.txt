@@ -1,0 +1,12 @@
+Semantic Packing Headroom Diagnostic (microMix 40 dB, NoFB-Rel, 509 states / 21 scenes)
+Fixed math-search winning (mode, ids, cap, W) per state; varies ONLY packing rule.
+
+packer         | true_util*100 | pred_util*100 | vs greedy (95% CI, scene)          | win   
+greedy_ratio   |       1.22643 |       1.24654 | baseline                           |  0/21 
+box_first      |       1.12398 |       1.16467 | -0.10793 [-0.16960, -0.04625]      |  3/21 
+hull_first     |       0.86502 |       0.89728 | -0.35578 [-0.46901, -0.24255]      |  2/21 
+raw_gain       |       0.74610 |       0.82274 | -0.47267 [-0.59340, -0.35193]      |  0/21 
+rel_boost      |       1.15734 |       0.74749 | -0.06772 [-0.09342, -0.04203]      |  1/21 
+shared_boost   |       1.19134 |       1.22830 | -0.03502 [-0.05547, -0.01457]      |  5/21 
+knapsack_dp    |       1.25719 |       1.27274 | +0.02954 [-0.00515, +0.06424]      | 13/21 
+oracle_true (oracle) |       1.76826 |       1.83687 | +0.52737 [+0.40611, +0.64863]      | 20/21 
