@@ -1,0 +1,19 @@
+{
+  "revision": "a4e10459c1820ab21ee12d45fcfc7b169cd1c040",
+  "scenes": 100,
+  "frames": {
+    "train": 8000,
+    "val": 1000,
+    "test": 1000
+  },
+  "paired_observations": 47300,
+  "rsu_observations": 10000,
+  "vehicle_observations": 37300,
+  "unused_lidar_members": 38,
+  "unused_bev_members": 38,
+  "ordinary_lidar_ranges": 57,
+  "range_bytes": 18374150158,
+  "input_archive_bytes": 19971129916,
+  "catalogue_sha256": "ecb02b131dcd759ab8ba758ec29943e37c1e39589f3769a0a6108cb7aa32bd55",
+  "index_sha256": "a6d4b3e3dd66d1a786a8fe25bf9626deb6930585d87da76d49051d87dae97968"
+}
