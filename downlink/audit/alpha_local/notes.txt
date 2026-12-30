@@ -1,0 +1,2 @@
+vs archived math 0.012610096798188216 [-0.020098133303043608,0.045318326899420044] wins 10 losses 11
+report: arm seed driving global near active P50 P95 changes dualTX dualRX privateEffectivePct. -1 pooled. Last: paired vs baseline, CI, wins, losses. Development only. No further tuning.

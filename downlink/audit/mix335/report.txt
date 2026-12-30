@@ -1,0 +1,30 @@
+all n=335 net gap sum=9.251412
+m-b n=335 scenes=19 mean=0.027616 CI [-0.042267,0.097499] win=122 loss=102
+alpha-b n=334 scenes=19 mean=0.011836 CI [-0.046586,0.070258] win=65 loss=83
+beta-b n=241 scenes=19 mean=0.001753 CI [-0.042565,0.046072] win=60 loss=36
+otherEq-ownEq n=335 scenes=19 mean=-0.019045 CI [-0.049223,0.011133] win=32 loss=48
+both-b n=242 scenes=19 mean=0.061469 CI [-0.016209,0.139146] win=90 loss=48
+same n=242 net gap sum=14.875406
+m-b n=242 scenes=19 mean=0.061469 CI [-0.016209,0.139146] win=90 loss=48
+alpha-b n=241 scenes=19 mean=0.043575 CI [-0.022575,0.109724] win=58 loss=47
+beta-b n=241 scenes=19 mean=0.001753 CI [-0.042565,0.046072] win=60 loss=36
+otherEq-ownEq n=242 scenes=19 mean=0.000000 CI [0.000000,0.000000] win=0 loss=0
+both-b n=242 scenes=19 mean=0.061469 CI [-0.016209,0.139146] win=90 loss=48
+sameMulti n=238 net gap sum=14.938161
+m-b n=238 scenes=19 mean=0.062765 CI [-0.016520,0.142051] win=90 loss=47
+alpha-b n=237 scenes=19 mean=0.044575 CI [-0.022310,0.111460] win=58 loss=46
+beta-b n=237 scenes=19 mean=0.001783 CI [-0.043272,0.046838] win=60 loss=36
+otherEq-ownEq n=238 scenes=19 mean=0.000000 CI [0.000000,0.000000] win=0 loss=0
+both-b n=238 scenes=19 mean=0.062765 CI [-0.016520,0.142051] win=90 loss=47
+different n=93 net gap sum=-5.623994
+m-b n=93 scenes=16 mean=-0.060473 CI [-0.154625,0.033679] win=32 loss=54
+alpha-b n=93 scenes=16 mean=-0.070411 CI [-0.141698,0.000877] win=7 loss=36
+otherEq-ownEq n=93 scenes=16 mean=-0.068602 CI [-0.172270,0.035066] win=32 loss=48
+size n=63 net gap sum=-6.339658
+m-b n=63 scenes=15 mean=-0.100629 CI [-0.205890,0.004631] win=19 loss=37
+alpha-b n=63 scenes=15 mean=-0.070240 CI [-0.158063,0.017583] win=7 loss=26
+otherEq-ownEq n=63 scenes=15 mean=-0.055822 CI [-0.182738,0.071093] win=23 loss=27
+swap n=30 net gap sum=0.715664
+m-b n=30 scenes=8 mean=0.023855 CI [-0.220339,0.268050] win=13 loss=17
+alpha-b n=30 scenes=8 mean=-0.070769 CI [-0.213963,0.072425] win=0 loss=10
+otherEq-ownEq n=30 scenes=8 mean=-0.095440 CI [-0.273723,0.082843] win=9 loss=21

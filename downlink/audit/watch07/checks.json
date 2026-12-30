@@ -1,0 +1,58 @@
+{
+  "alternative": {
+    "n": 350,
+    "diff": 0.042765382558933196,
+    "win": 67,
+    "loss": 38,
+    "both": [
+      216,
+      222
+    ],
+    "fallback": [
+      17,
+      0
+    ]
+  },
+  "no_alternative": {
+    "n": 543,
+    "diff": 0.0,
+    "win": 0,
+    "loss": 0,
+    "both": [
+      435,
+      435
+    ],
+    "fallback": [
+      33,
+      33
+    ]
+  },
+  "recovered": {
+    "n": 17,
+    "diff": -0.1863362423719255,
+    "win": 2,
+    "loss": 9,
+    "both": [
+      0,
+      6
+    ],
+    "fallback": [
+      17,
+      0
+    ]
+  },
+  "original_feasible_changed": {
+    "n": 102,
+    "diff": 0.17780000015636618,
+    "win": 65,
+    "loss": 29,
+    "both": [
+      85,
+      85
+    ],
+    "fallback": [
+      0,
+      0
+    ]
+  }
+}

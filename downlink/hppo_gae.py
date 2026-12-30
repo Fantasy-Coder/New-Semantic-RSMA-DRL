@@ -93,12 +93,12 @@ def episode(net,g,tab,index):
         nv=v;end=t
     return out,np.mean(rewards)/10
 
-def train():
+def train(seeds=range(3)):
     OUT.mkdir(exist_ok=True)
     with (ROOT/'tmp_2b_groups').open('rb') as f:gs=pickle.load(f)
     assert len(gs)==35 and {g[0]['sc'] for g in gs}==set(TRAIN)
     tabs=list(map(reference,gs))
-    for seed in range(3):
+    for seed in seeds:
         torch.manual_seed(seed)
         rng=np.random.default_rng(945)
         net=Policy()
