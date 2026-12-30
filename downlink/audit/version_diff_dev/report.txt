@@ -1,0 +1,28 @@
+=== DEV 21-SCENE / 105-SNAPSHOT 2x2 VERSION DECOMPOSITION (0 holdout scenes touched) ===
+Predictor diff |4out - frozen| across 5195 dev objects:
+  box (j=1):  mean=0.000000, max=0.000000
+  hull (j=2): mean=0.000000, max=0.000000
+
+config        | Common (IoU/near) | Switch (IoU/near) | RSMA (IoU/near)   | RSMA dual_tx/525
+frozen_L8off  | 53.693% / 56.532% | 53.889% / 56.856% | 53.984% / 57.084% | 211/525 (40.19%)
+frozen_L8on   | 53.693% / 56.532% | 53.889% / 56.856% | 53.974% / 57.094% | 279/525 (53.14%)
+4out_L8off    | 53.693% / 56.532% | 53.889% / 56.856% | 53.984% / 57.084% | 211/525 (40.19%)
+4out_L8on     | 53.693% / 56.532% | 53.889% / 56.856% | 53.974% / 57.094% | 279/525 (53.14%)
+
+=== FACTOR DECOMPOSITION ON RSMA (21-scene paired) ===
+  legacy8 effect (frozen_L8on - frozen_L8off) meanIoU: -0.010 pp [-0.071, +0.051] W/T/L=11/0/10 sign_p=1.0000 wilc_p=0.6091
+  legacy8 effect (frozen_L8on - frozen_L8off) near15m: +0.010 pp [-0.065, +0.086] W/T/L=12/1/8 sign_p=0.5034 wilc_p=0.3317
+  4out    effect (4out_L8off  - frozen_L8off) meanIoU: +0.000 pp [+0.000, +0.000] W/T/L=0/21/0 sign_p=1.0000 wilc_p=1.0000
+  4out    effect (4out_L8off  - frozen_L8off) near15m: +0.000 pp [+0.000, +0.000] W/T/L=0/21/0 sign_p=1.0000 wilc_p=1.0000
+  total   effect (4out_L8on   - frozen_L8off) meanIoU: -0.010 pp [-0.071, +0.051] W/T/L=11/0/10 sign_p=1.0000 wilc_p=0.6091
+  total   effect (4out_L8on   - frozen_L8off) near15m: +0.010 pp [-0.065, +0.086] W/T/L=12/1/8 sign_p=0.5034 wilc_p=0.3317
+
+=== RSMA - SWITCH BY CONFIG (21-scene paired) ===
+  [frozen_L8off] meanIoU: +0.094 pp [-0.091, +0.280] W/T/L=12/1/8 sign_p=0.5034 wilc_p=0.2790
+  [frozen_L8off] near15m: +0.227 pp [+0.085, +0.370] W/T/L=16/2/3 sign_p=0.0044 wilc_p=0.0022
+  [frozen_L8on ] meanIoU: +0.084 pp [-0.102, +0.271] W/T/L=12/0/9 sign_p=0.6636 wilc_p=0.4733
+  [frozen_L8on ] near15m: +0.238 pp [+0.085, +0.390] W/T/L=16/0/5 sign_p=0.0266 wilc_p=0.0071
+  [4out_L8off  ] meanIoU: +0.094 pp [-0.091, +0.280] W/T/L=12/1/8 sign_p=0.5034 wilc_p=0.2790
+  [4out_L8off  ] near15m: +0.227 pp [+0.085, +0.370] W/T/L=16/2/3 sign_p=0.0044 wilc_p=0.0022
+  [4out_L8on   ] meanIoU: +0.084 pp [-0.102, +0.271] W/T/L=12/0/9 sign_p=0.6636 wilc_p=0.4733
+  [4out_L8on   ] near15m: +0.238 pp [+0.085, +0.390] W/T/L=16/0/5 sign_p=0.0266 wilc_p=0.0071
