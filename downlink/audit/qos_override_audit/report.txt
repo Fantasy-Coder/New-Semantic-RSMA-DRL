@@ -1,0 +1,16 @@
+=== HOLDOUT37 SLACK1_OVERRIDE READ-ONLY AUDIT (pair_v2_K5r, 6 seeds) ===
+Total demands: 13452  Status counts: {'complete': 13342, 'unscheduled': 75, 'lost': 25, 'partial_box': 4, 'partial_hull': 6}
+Slot-5 outer `active==False` total episodes (out of 1110): 291
+Slot-5 outer `active==False` WITH undelivered critical demands: 24
+Any-slot (t=0..4) outer `active==False` WITH undelivered critical demands: 42
+
+=== BREAKDOWN OF 75 UNSCHEDULED MISSES ===
+  A_outer_active_gate_false: 48
+  C_mode_P_user_not_selected: 24
+  E_chosen_had_cap_but_filled_by_other_priority_boxes: 3
+  box_gain_pos=False: 66/75
+  hull_gain_pos=False: 65/75
+  any_cand_ok=True (among active==True): 27/27
+  top scenes: [(99, 39), (66, 6), (93, 6), (62, 6), (56, 5), (48, 4), (71, 4), (70, 3), (35, 1), (40, 1)]
+  unique (sc,fr,car,obj) blocked by outer active==False: 8 -> [(62, 30, 0, 31), (66, 70, 0, 49), (93, 90, 2, 86), (99, 90, 0, 31), (99, 90, 1, 31), (99, 90, 1, 62), (99, 90, 2, 31), (99, 90, 2, 62)]
+  chosen_mode distribution (active==True unsched): Counter({'P': 24, 'C': 3})
