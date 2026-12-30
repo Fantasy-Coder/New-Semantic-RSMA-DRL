@@ -51,7 +51,10 @@ def trace_episode_fast(g, slots, model, kind, net, seed, K, arm_r, req):
         slot_rx.append(tuple(r.get(k, 0) for k in ('sent_c', 'sent_p', 'eff_c', 'eff_p', 'rx_c', 'rx_p')))
         if act is not None:
             actual = a.ar.rates(G[None], w[None], a.RES)[0, 0]
-            for _, items, is_c in act[1]:
+            c_size = act[1][0][0]
+            for size, items, is_c in act[1]:
+                if size <= 0 or not items:
+                    continue
                 for u, k, j, take, left in items:
                     if (u, k) not in idx:
                         continue
@@ -60,7 +63,10 @@ def trace_episode_fast(g, slots, model, kind, net, seed, K, arm_r, req):
                         continue
                     if j in (1, 2):
                         rec['attempted_in_t'].append(t)
-                        if take == left:
+                        decoded_ok = not (c_size > actual[u, 0] or (not is_c and size > actual[u, 1]))
+                        if not decoded_ok:
+                            rec['decode_fail_in_t'].append(t)
+                        elif take == left:
                             if st_after[0][u].get(k, 0) >= 1 and before[u].get(k, 0) == 0:
                                 rec['first_done_t'] = t
                             else:

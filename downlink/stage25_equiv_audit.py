@@ -157,16 +157,31 @@ def capture_full_trace(fn, g, slots, model, kind, net, seed, K, arm, crit_set=No
     orig_apply = a.apply
     orig_select = a.select
     orig_wire = a.wire
+    orig_make_lex = q.make_lexico_selector
     trace = []
-    last_sel = [None]
     last_wire = [None]
-    last_cands = [None]
+    cap_by_act_id = {}
+
+    def record_cap(cs, out):
+        if out is not None and cs is not None:
+            idx = out[2]
+            for c_item in cs:
+                if c_item[3] == idx:
+                    cap_by_act_id[id(out)] = np.array(c_item[2], dtype=np.float64, copy=True)
+                    break
 
     def hook_select(grp, state, pol, cs):
         out = orig_select(grp, state, pol, cs)
-        last_sel[0] = out
-        last_cands[0] = cs
+        record_cap(cs, out)
         return out
+
+    def hook_make_lex(orig_sel, cs_set, ov_b):
+        sel_fn = orig_make_lex(orig_sel, cs_set, ov_b)
+        def wrapped_lex(group, state, cands, pol, levels, sem_mode):
+            out = sel_fn(group, state, cands, pol, levels, sem_mode)
+            record_cap(cands, out)
+            return out
+        return wrapped_lex
 
     def hook_wire(grp, act):
         out = orig_wire(grp, act)
@@ -174,14 +189,8 @@ def capture_full_trace(fn, g, slots, model, kind, net, seed, K, arm, crit_set=No
         return out
 
     def hook_apply(st, led, act, pol, w, G, t):
-        # Capture chosen candidate's predicted capacity if available
-        cap_chosen = None
-        if act is not None and last_cands[0] is not None:
-            idx = act[2]
-            for c_item in last_cands[0]:
-                if c_item[3] == idx:
-                    cap_chosen = np.array(c_item[2], dtype=np.float64, copy=True)
-                    break
+        # Exact 1-to-1 lookup for the ACTUALLY executed action object (handles refine & lex_select)
+        cap_chosen = None if act is None else cap_by_act_id.get(id(act))
         w_copy = None if w is None else np.array(w, copy=True)
         p_vec = None if w_copy is None else (np.abs(w_copy) ** 2).sum(axis=0)
         wire_snap = canonical(last_wire[0])
@@ -201,17 +210,21 @@ def capture_full_trace(fn, g, slots, model, kind, net, seed, K, arm, crit_set=No
             w=w_copy,
             p=p_vec,
             cap=cap_chosen,
+            has_act=(act is not None),
         ))
-        last_sel[0] = None
         last_wire[0] = None
-        last_cands[0] = None
+        cap_by_act_id.clear()
         return res
 
-    with patch.object(a, 'select', hook_select), patch.object(a, 'wire', hook_wire), patch.object(a, 'apply', hook_apply):
+    with (
+        patch.object(a, 'select', hook_select),
+        patch.object(q, 'make_lexico_selector', hook_make_lex),
+        patch.object(a, 'wire', hook_wire),
+        patch.object(a, 'apply', hook_apply),
+    ):
         if arm_name is None:
             rows = fn(g, slots, model, kind, net, seed, K, arm)
         else:
-            # For lexico_s5, lex_select bypasses a.select at t=4; still captures act/w/wire/done/parts/ledger
             rows = fn(g, slots, model, kind, net, seed, K, arm, crit_set, arm_name)
     return rows, trace
 
@@ -220,6 +233,7 @@ def audit_arm(gs, model, jobs, arm_name):
     max_w = max_p = max_cap = max_u = max_g = max_n = 0.0
     disc_mismatches = 0
     tol_violations = 0
+    cap_missing = 0
     checked = 0
     examples = []
     TOL_W, TOL_P, TOL_CAP, TOL_MET = 1e-6, 1e-6, 1e-2, 1e-9
@@ -247,13 +261,23 @@ def audit_arm(gs, model, jobs, arm_name):
                 )
                 dw = 0.0 if (a_r['w'] is None and a_o['w'] is None) else float(np.max(np.abs(a_r['w'] - a_o['w'])))
                 dp = 0.0 if (a_r['p'] is None and a_o['p'] is None) else float(np.max(np.abs(a_r['p'] - a_o['p'])))
-                dc = 0.0 if (a_r['cap'] is None or a_o['cap'] is None) else float(np.max(np.abs(a_r['cap'] - a_o['cap'])))
+                cap_ok = True
+                if not a_r['has_act'] and not a_o['has_act']:
+                    dc = 0.0
+                elif a_r['cap'] is None or a_o['cap'] is None:
+                    dc = float('inf')
+                    cap_ok = False
+                    cap_missing += 1
+                else:
+                    dc = float(np.max(np.abs(a_r['cap'] - a_o['cap'])))
                 du = abs(rr[5] - ro[5])
                 dg = abs(rr[6] - ro[6])
                 dn = abs(rr[7] - ro[7])
-                max_w = max(max_w, dw); max_p = max(max_p, dp); max_cap = max(max_cap, dc)
+                max_w = max(max_w, dw); max_p = max(max_p, dp)
+                if np.isfinite(dc):
+                    max_cap = max(max_cap, dc)
                 max_u = max(max_u, du); max_g = max(max_g, dg); max_n = max(max_n, dn)
-                tol_ok = (dw <= TOL_W and dp <= TOL_P and dc <= TOL_CAP and du <= TOL_MET and dg <= TOL_MET and dn <= TOL_MET)
+                tol_ok = (cap_ok and dw <= TOL_W and dp <= TOL_P and dc <= TOL_CAP and du <= TOL_MET and dg <= TOL_MET and dn <= TOL_MET)
                 if not disc_ok:
                     disc_mismatches += 1
                 if not tol_ok:
@@ -262,17 +286,17 @@ def audit_arm(gs, model, jobs, arm_name):
                     if len(examples) < 5:
                         examples.append(dict(
                             arm=arm_name, method=name, sc=g[0]['sc'], fr=g[0]['fr'], seed=seed, t=t,
-                            disc_ok=disc_ok, tol_ok=tol_ok, dw=dw, dp=dp, dc=dc, du=du,
+                            disc_ok=disc_ok, tol_ok=tol_ok, cap_ok=cap_ok, dw=dw, dp=dp, dc=dc, du=du,
                         ))
     res = dict(
         arm=arm_name, slots_checked=checked,
-        disc_mismatches=disc_mismatches, tol_violations=tol_violations,
+        disc_mismatches=disc_mismatches, tol_violations=tol_violations, cap_missing=cap_missing,
         tolerances=dict(w=TOL_W, p=TOL_P, cap_bits=TOL_CAP, metrics=TOL_MET),
         max_w=max_w, max_p=max_p, max_cap=max_cap,
         max_u=max_u, max_g=max_g, max_n=max_n, examples=examples,
     )
     print(
-        f"[audit {arm_name:9s}] checked={checked} disc_mismatches={disc_mismatches} tol_violations={tol_violations} "
+        f"[audit {arm_name:9s}] checked={checked} disc_mismatches={disc_mismatches} tol_violations={tol_violations} cap_missing={cap_missing} "
         f"max_diff(w/p/cap/U/g/n)=({max_w:.2e}/{max_p:.2e}/{max_cap:.2e}/{max_u:.2e}/{max_g:.2e}/{max_n:.2e})",
         flush=True,
     )
