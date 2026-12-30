@@ -1,0 +1,37 @@
+verified [15, 26, 39, 49, 59, 72, 86] 35 6a06ce8f0f2f3e24cd5a07889707e1d5f6ef9c3c853d9d58016679b272b6a46b 5.6920997883030825e-15 0.0022606977883586218 0.0001
+seed=0 ep=100 ( 4.5s) | U=4.8073 | gIoU=54.555% nIoU=56.468% | modes={'C': 0, 'P': 0, 'M': 105} | dualTX=69.5% | pEff=43.4% | mean_pc=0.977 | P50/P95=1.39/2.21ms
+seed=0 ep=200 (10.4s) | U=4.4217 | gIoU=53.601% nIoU=56.315% | modes={'C': 0, 'P': 0, 'M': 105} | dualTX=69.5% | pEff=46.5% | mean_pc=0.973 | P50/P95=1.75/3.38ms
+seed=0 ep=300 (15.7s) | U=5.0706 | gIoU=55.372% nIoU=56.979% | modes={'C': 0, 'P': 0, 'M': 105} | dualTX=83.8% | pEff=36.6% | mean_pc=0.986 | P50/P95=1.11/1.79ms
+old delta {'u100': 0.0, 'giou': 0.0, 'niou': 0.0, 'dual_tx': 0, 'dual_rx': 0}
+v1 0 saved 1498
+seed=1 ep=100 ( 4.3s) | U=4.4078 | gIoU=53.564% nIoU=55.695% | modes={'C': 0, 'P': 0, 'M': 105} | dualTX=65.7% | pEff=50.1% | mean_pc=0.933 | P50/P95=1.00/1.87ms
+seed=1 ep=200 ( 9.1s) | U=4.9193 | gIoU=54.929% nIoU=56.321% | modes={'C': 0, 'P': 0, 'M': 105} | dualTX=79.0% | pEff=41.0% | mean_pc=0.974 | P50/P95=1.03/1.68ms
+seed=1 ep=300 (14.0s) | U=4.7099 | gIoU=54.411% nIoU=56.425% | modes={'C': 0, 'P': 0, 'M': 105} | dualTX=73.3% | pEff=40.4% | mean_pc=0.983 | P50/P95=1.00/1.59ms
+old delta {'u100': 0.0, 'giou': 0.0, 'niou': 0.0, 'dual_tx': 0, 'dual_rx': 0}
+v1 1 saved 1497
+seed=2 ep=100 ( 4.2s) | U=4.8743 | gIoU=54.703% nIoU=56.348% | modes={'C': 0, 'P': 0, 'M': 105} | dualTX=79.0% | pEff=43.2% | mean_pc=0.970 | P50/P95=0.98/1.55ms
+seed=2 ep=200 ( 9.6s) | U=4.7990 | gIoU=54.489% nIoU=57.209% | modes={'C': 0, 'P': 0, 'M': 105} | dualTX=76.2% | pEff=34.6% | mean_pc=0.982 | P50/P95=1.02/1.73ms
+seed=2 ep=300 (14.7s) | U=4.9970 | gIoU=54.914% nIoU=57.390% | modes={'C': 0, 'P': 0, 'M': 105} | dualTX=80.0% | pEff=43.0% | mean_pc=0.962 | P50/P95=1.03/1.67ms
+old delta {'u100': 0.0, 'giou': 0.0, 'niou': 0.0, 'dual_tx': 0, 'dual_rx': 0}
+v1 2 saved 1500
+seed=0 ep=150 ( 6.2s) | U=4.8021 | gIoU=54.472% nIoU=56.471% | modes={'C': 24, 'P': 0, 'M': 81} | dualTX=44.8% | mean_pc=0.996 | out=8/15 | slot vs C (W/T/L)=20/29/56
+seed=0 ep=300 (13.6s) | U=5.2302 | gIoU=55.424% nIoU=57.914% | modes={'C': 53, 'P': 0, 'M': 52} | dualTX=29.5% | mean_pc=0.990 | out=9/8 | slot vs C (W/T/L)=10/58/37
+seed=0 ep=450 (20.7s) | U=5.3456 | gIoU=55.935% nIoU=57.878% | modes={'C': 64, 'P': 0, 'M': 41} | dualTX=24.8% | mean_pc=0.998 | out=10/3 | slot vs C (W/T/L)=16/65/24
+seed=0 ep=600 (27.9s) | U=5.2986 | gIoU=55.757% nIoU=57.196% | modes={'C': 78, 'P': 0, 'M': 27} | dualTX=11.4% | mean_pc=0.999 | out=10/2 | slot vs C (W/T/L)=8/80/17
+old delta {'u100': 0.0, 'giou': 0.0, 'niou': 0.0, 'dual_tx': 0, 'dual_rx': 0}
+v2 0 saved 2974
+seed=1 ep=150 ( 6.3s) | U=5.0212 | gIoU=55.110% nIoU=56.953% | modes={'C': 38, 'P': 0, 'M': 67} | dualTX=35.2% | mean_pc=0.997 | out=6/14 | slot vs C (W/T/L)=15/39/51
+seed=1 ep=300 (13.5s) | U=5.0283 | gIoU=55.080% nIoU=57.079% | modes={'C': 40, 'P': 0, 'M': 65} | dualTX=41.0% | mean_pc=0.990 | out=7/8 | slot vs C (W/T/L)=12/44/49
+seed=1 ep=450 (20.5s) | U=5.0351 | gIoU=55.316% nIoU=56.933% | modes={'C': 53, 'P': 0, 'M': 52} | dualTX=26.7% | mean_pc=0.997 | out=7/3 | slot vs C (W/T/L)=14/56/35
+seed=1 ep=600 (27.7s) | U=5.1936 | gIoU=55.625% nIoU=57.324% | modes={'C': 58, 'P': 0, 'M': 47} | dualTX=31.4% | mean_pc=0.995 | out=11/10 | slot vs C (W/T/L)=10/59/36
+old delta {'u100': 0.0, 'giou': 0.0, 'niou': 0.0, 'dual_tx': 0, 'dual_rx': 0}
+v2 1 saved 2989
+seed=2 ep=150 ( 6.3s) | U=4.0699 | gIoU=52.331% nIoU=54.826% | modes={'C': 13, 'P': 0, 'M': 92} | dualTX=41.9% | mean_pc=0.943 | out=5/19 | slot vs C (W/T/L)=19/15/71
+seed=2 ep=300 (13.5s) | U=5.0756 | gIoU=55.189% nIoU=56.985% | modes={'C': 33, 'P': 0, 'M': 72} | dualTX=49.5% | mean_pc=0.991 | out=12/17 | slot vs C (W/T/L)=26/37/42
+seed=2 ep=450 (20.7s) | U=5.1128 | gIoU=55.224% nIoU=57.095% | modes={'C': 37, 'P': 0, 'M': 68} | dualTX=43.8% | mean_pc=0.998 | out=9/13 | slot vs C (W/T/L)=21/43/41
+seed=2 ep=600 (27.7s) | U=5.3519 | gIoU=55.913% nIoU=57.987% | modes={'C': 51, 'P': 0, 'M': 54} | dualTX=39.0% | mean_pc=0.997 | out=11/9 | slot vs C (W/T/L)=19/55/31
+old delta {'u100': 0.0, 'giou': 0.0, 'niou': 0.0, 'dual_tx': 0, 'dual_rx': 0}
+v2 2 saved 2987
+aligned 0 saved 2993
+aligned 1 saved 2989
+aligned 2 saved 2993
