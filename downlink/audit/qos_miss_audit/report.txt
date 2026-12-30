@@ -1,0 +1,41 @@
+=== PER-SLOT PARITY ===
+PASS: All 105 snapshots x 6 seeds x 5 slots = 3150 slots matched dev6/rows.json exactly on (changed, sentC, sentP, effC, effP, rxC, rxP, vehicles).
+
+=== DEMAND-WEIGHTED vs SCENE-EQUAL-WEIGHTED (pair_v2_K5r, 6 seeds, 105 dev snaps) ===
+orig     n=8604 fail=275 (uniq=51) DW_s5=96.80% SE_s5=96.83% DW_car5=86.44% SE_car5=87.77% breakdown={'unscheduled': 150, 'filtered_gain0': 108, 'partial_hull': 10, 'partial_box': 3, 'lost': 4}
+slack1   n=8604 fail=210 (uniq=37) DW_s5=97.56% SE_s5=97.29% DW_car5=89.92% SE_car5=90.66% breakdown={'unscheduled': 99, 'filtered_gain0': 108, 'partial_hull': 3}
+slack2   n=8604 fail=209 (uniq=37) DW_s5=97.57% SE_s5=97.30% DW_car5=89.98% SE_car5=90.70% breakdown={'unscheduled': 101, 'filtered_gain0': 108}
+boxfirst n=8604 fail=221 (uniq=39) DW_s5=97.43% SE_s5=97.18% DW_car5=89.27% SE_car5=90.07% breakdown={'unscheduled': 101, 'filtered_gain0': 108, 'partial_hull': 12}
+
+=== STATISTICAL TESTS vs orig (21 scenes, paired) ===
+slack1  -orig s5%   mean=+0.455 95%CI=[+0.045,+0.866] W/T/L=5/16/0 sign_p=0.0625 wilcoxon_p=0.0431
+slack1  -orig car5% mean=+2.892 95%CI=[+0.128,+5.655] W/T/L=5/16/0 sign_p=0.0625 wilcoxon_p=0.0431
+slack2  -orig s5%   mean=+0.463 95%CI=[+0.049,+0.877] W/T/L=5/16/0 sign_p=0.0625 wilcoxon_p=0.0431
+slack2  -orig car5% mean=+2.931 95%CI=[+0.160,+5.702] W/T/L=5/16/0 sign_p=0.0625 wilcoxon_p=0.0431
+boxfirst-orig s5%   mean=+0.351 95%CI=[-0.095,+0.798] W/T/L=5/14/2 sign_p=0.4531 wilcoxon_p=0.1282
+boxfirst-orig car5% mean=+2.301 95%CI=[-0.603,+5.206] W/T/L=5/14/2 sign_p=0.4531 wilcoxon_p=0.1282
+
+=== FAILURE SET INTERSECTION / DIFFERENCE ===
+All-4-arm intersection: pooled=204, unique=36
+  orig     vs slack1  : pooled(only1=65, both=210, only2=0) | unique(only1=14, both=37, only2=0)
+  slack1   vs slack2  : pooled(only1=1, both=209, only2=0) | unique(only1=0, both=37, only2=0)
+  slack1   vs boxfirst: pooled(only1=5, both=205, only2=16) | unique(only1=1, both=36, only2=3)
+  slack2   vs boxfirst: pooled(only1=5, both=204, only2=17) | unique(only1=1, both=36, only2=3)
+
+=== SLACK1 REMAINING UNSCHEDULED & PARTIAL ATTRIBUTION ===
+slack1 unscheduled total=99, other_misses=Counter({'filtered_gain0': 108, 'partial_hull': 3})
+  B_not_in_order_unexpected: 99
+Unique (scene, frame, car, obj) counts per category:
+  B_not_in_order_unexpected: 19
+Eligible unscheduled=99:
+  never in private stream across 5 slots: 32
+  chosen common had >=144b room (pred) in >=1 slot: 99
+  ANY cand common had >=144b room (pred) in >=1 slot: 99
+  joint Common-only 5-slot feasible snapshot: 99
+
+=== 5-SLOT JOINT COMMON-ONLY FEASIBILITY (SUFFICIENT CHECK, ALL 105 SNAPS) ===
+Feasible snapshots (all unique critical boxes fit in Common alone): 104/105
+Infeasible snapshots (under Common-only sufficient check): 1/105
+  scene=2 frame=10 uniq_objs=3 need=432b caps=[64, 96, 56, 56, 72] unfit_boxes=3
+
+slack1 unscheduled misses by scene (top 10): [(14, 30), (13, 19), (23, 19), (20, 12), (16, 7), (0, 6), (6, 6)]
