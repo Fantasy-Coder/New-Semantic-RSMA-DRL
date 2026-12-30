@@ -1,0 +1,1 @@
+{"arm": "lexico_s5", "slots_checked": 11025, "disc_mismatches": 0, "tol_violations": 0, "cap_missing": 0, "tolerances": {"w": 1e-06, "p": 1e-06, "cap_bits": 0.01, "metrics": 1e-09}, "max_w": 1.5028183038959269e-09, "max_p": 1.1739018351136776e-10, "max_cap": 0.00019547385591067723, "max_u": 0.0, "max_g": 0.0, "max_n": 0.0, "examples": []}
