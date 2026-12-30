@@ -1,3 +1,5 @@
+> 最新成果见 [rsma-unified37-qos-v1](CHECKPOINT_UNIFIED37.md)。下文为从零 HPPO 阶段的历史断点。
+
 # 项目回溯点 | checkpoint-hppo-gae-v1
 
 分支 main，前一提交 37702ee。此处保存开发阶段的代码、模型权重、原始输出和审计材料。尚未进行本版最终盲测。不要将 audit 目录内不同版本的最好数字拼成一张主表。
