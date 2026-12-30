@@ -1,0 +1,472 @@
+{
+  "by_scene": {
+    "14": 11,
+    "16": 6,
+    "23": 11
+  },
+  "unique_pairs": 6,
+  "slot1_only_k5": {
+    "14": 9
+  },
+  "slot5_only_k2": {
+    "14": 5,
+    "23": 5
+  },
+  "first_level": {
+    "1": 1591,
+    "2": 121,
+    "None": 28
+  },
+  "lost_any": 0,
+  "late_partial": 8,
+  "records": [
+    {
+      "scene": 14,
+      "seed": 0,
+      "car": 1,
+      "obj": 165,
+      "points": 0,
+      "status": "unscheduled",
+      "attempts": [],
+      "received": [],
+      "k2_first": null,
+      "fits": false
+    },
+    {
+      "scene": 14,
+      "seed": 1,
+      "car": 1,
+      "obj": 165,
+      "points": 0,
+      "status": "unscheduled",
+      "attempts": [],
+      "received": [],
+      "k2_first": null,
+      "fits": false
+    },
+    {
+      "scene": 14,
+      "seed": 2,
+      "car": 1,
+      "obj": 165,
+      "points": 0,
+      "status": "unscheduled",
+      "attempts": [],
+      "received": [],
+      "k2_first": null,
+      "fits": false
+    },
+    {
+      "scene": 14,
+      "seed": 2,
+      "car": 2,
+      "obj": 208,
+      "points": 358,
+      "status": "partial",
+      "attempts": [
+        [
+          5,
+          1,
+          0,
+          32
+        ]
+      ],
+      "received": [
+        [
+          5,
+          1,
+          0,
+          32
+        ]
+      ],
+      "k2_first": 5,
+      "fits": false
+    },
+    {
+      "scene": 14,
+      "seed": 2,
+      "car": 3,
+      "obj": 102,
+      "points": 46,
+      "status": "unscheduled",
+      "attempts": [],
+      "received": [],
+      "k2_first": 5,
+      "fits": false
+    },
+    {
+      "scene": 14,
+      "seed": 3,
+      "car": 1,
+      "obj": 165,
+      "points": 0,
+      "status": "unscheduled",
+      "attempts": [],
+      "received": [],
+      "k2_first": null,
+      "fits": false
+    },
+    {
+      "scene": 14,
+      "seed": 3,
+      "car": 3,
+      "obj": 102,
+      "points": 46,
+      "status": "unscheduled",
+      "attempts": [],
+      "received": [],
+      "k2_first": 5,
+      "fits": false
+    },
+    {
+      "scene": 14,
+      "seed": 4,
+      "car": 1,
+      "obj": 165,
+      "points": 0,
+      "status": "unscheduled",
+      "attempts": [],
+      "received": [],
+      "k2_first": null,
+      "fits": false
+    },
+    {
+      "scene": 14,
+      "seed": 5,
+      "car": 1,
+      "obj": 165,
+      "points": 0,
+      "status": "unscheduled",
+      "attempts": [],
+      "received": [],
+      "k2_first": null,
+      "fits": false
+    },
+    {
+      "scene": 14,
+      "seed": 5,
+      "car": 2,
+      "obj": 208,
+      "points": 358,
+      "status": "unscheduled",
+      "attempts": [],
+      "received": [],
+      "k2_first": 5,
+      "fits": false
+    },
+    {
+      "scene": 14,
+      "seed": 5,
+      "car": 3,
+      "obj": 102,
+      "points": 46,
+      "status": "unscheduled",
+      "attempts": [],
+      "received": [],
+      "k2_first": 5,
+      "fits": false
+    },
+    {
+      "scene": 16,
+      "seed": 0,
+      "car": 0,
+      "obj": 183,
+      "points": 759,
+      "status": "unscheduled",
+      "attempts": [],
+      "received": [],
+      "k2_first": null,
+      "fits": true
+    },
+    {
+      "scene": 16,
+      "seed": 1,
+      "car": 0,
+      "obj": 183,
+      "points": 759,
+      "status": "unscheduled",
+      "attempts": [],
+      "received": [],
+      "k2_first": null,
+      "fits": true
+    },
+    {
+      "scene": 16,
+      "seed": 2,
+      "car": 0,
+      "obj": 183,
+      "points": 759,
+      "status": "unscheduled",
+      "attempts": [],
+      "received": [],
+      "k2_first": null,
+      "fits": true
+    },
+    {
+      "scene": 16,
+      "seed": 3,
+      "car": 0,
+      "obj": 183,
+      "points": 759,
+      "status": "unscheduled",
+      "attempts": [],
+      "received": [],
+      "k2_first": null,
+      "fits": true
+    },
+    {
+      "scene": 16,
+      "seed": 4,
+      "car": 0,
+      "obj": 183,
+      "points": 759,
+      "status": "unscheduled",
+      "attempts": [],
+      "received": [],
+      "k2_first": null,
+      "fits": true
+    },
+    {
+      "scene": 16,
+      "seed": 5,
+      "car": 0,
+      "obj": 183,
+      "points": 759,
+      "status": "unscheduled",
+      "attempts": [],
+      "received": [],
+      "k2_first": null,
+      "fits": true
+    },
+    {
+      "scene": 23,
+      "seed": 0,
+      "car": 0,
+      "obj": 7,
+      "points": 148,
+      "status": "unscheduled",
+      "attempts": [],
+      "received": [],
+      "k2_first": null,
+      "fits": true
+    },
+    {
+      "scene": 23,
+      "seed": 0,
+      "car": 2,
+      "obj": 32,
+      "points": 0,
+      "status": "partial",
+      "attempts": [
+        [
+          5,
+          2,
+          0,
+          40
+        ]
+      ],
+      "received": [
+        [
+          5,
+          2,
+          0,
+          40
+        ]
+      ],
+      "k2_first": 5,
+      "fits": true
+    },
+    {
+      "scene": 23,
+      "seed": 1,
+      "car": 0,
+      "obj": 7,
+      "points": 148,
+      "status": "partial",
+      "attempts": [
+        [
+          5,
+          2,
+          0,
+          16
+        ]
+      ],
+      "received": [
+        [
+          5,
+          2,
+          0,
+          16
+        ]
+      ],
+      "k2_first": null,
+      "fits": true
+    },
+    {
+      "scene": 23,
+      "seed": 1,
+      "car": 2,
+      "obj": 32,
+      "points": 0,
+      "status": "partial",
+      "attempts": [
+        [
+          5,
+          2,
+          0,
+          8
+        ]
+      ],
+      "received": [
+        [
+          5,
+          2,
+          0,
+          8
+        ]
+      ],
+      "k2_first": 5,
+      "fits": true
+    },
+    {
+      "scene": 23,
+      "seed": 2,
+      "car": 0,
+      "obj": 7,
+      "points": 148,
+      "status": "partial",
+      "attempts": [
+        [
+          5,
+          2,
+          0,
+          72
+        ]
+      ],
+      "received": [
+        [
+          5,
+          2,
+          0,
+          72
+        ]
+      ],
+      "k2_first": null,
+      "fits": true
+    },
+    {
+      "scene": 23,
+      "seed": 2,
+      "car": 2,
+      "obj": 32,
+      "points": 0,
+      "status": "partial",
+      "attempts": [
+        [
+          5,
+          2,
+          0,
+          8
+        ]
+      ],
+      "received": [
+        [
+          5,
+          2,
+          0,
+          8
+        ]
+      ],
+      "k2_first": 5,
+      "fits": true
+    },
+    {
+      "scene": 23,
+      "seed": 3,
+      "car": 0,
+      "obj": 7,
+      "points": 148,
+      "status": "unscheduled",
+      "attempts": [],
+      "received": [],
+      "k2_first": null,
+      "fits": true
+    },
+    {
+      "scene": 23,
+      "seed": 3,
+      "car": 2,
+      "obj": 32,
+      "points": 0,
+      "status": "partial",
+      "attempts": [
+        [
+          5,
+          2,
+          0,
+          40
+        ]
+      ],
+      "received": [
+        [
+          5,
+          2,
+          0,
+          40
+        ]
+      ],
+      "k2_first": 5,
+      "fits": true
+    },
+    {
+      "scene": 23,
+      "seed": 4,
+      "car": 0,
+      "obj": 7,
+      "points": 148,
+      "status": "unscheduled",
+      "attempts": [],
+      "received": [],
+      "k2_first": null,
+      "fits": true
+    },
+    {
+      "scene": 23,
+      "seed": 4,
+      "car": 2,
+      "obj": 32,
+      "points": 0,
+      "status": "partial",
+      "attempts": [
+        [
+          5,
+          2,
+          0,
+          32
+        ]
+      ],
+      "received": [
+        [
+          5,
+          2,
+          0,
+          32
+        ]
+      ],
+      "k2_first": 5,
+      "fits": true
+    },
+    {
+      "scene": 23,
+      "seed": 5,
+      "car": 0,
+      "obj": 7,
+      "points": 148,
+      "status": "unscheduled",
+      "attempts": [],
+      "received": [],
+      "k2_first": null,
+      "fits": true
+    }
+  ]
+}

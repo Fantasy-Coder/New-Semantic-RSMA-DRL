@@ -1,0 +1,2394 @@
+{
+  "population": {
+    "scenes": 21,
+    "vehicles": 70,
+    "with_demand": 63,
+    "pairs": 290,
+    "near_now": 241,
+    "no_local": 62,
+    "excluded": 0,
+    "nonempty": 21,
+    "median_frame_bits": 1296,
+    "median_c_cap": 1912,
+    "predicted_fit": 16,
+    "fits": 16
+  },
+  "methods": {
+    "Common": {
+      "seeds": {
+        "-1": {
+          "n": 290,
+          "cars": 63,
+          "status": {
+            "complete": 285,
+            "unscheduled": 5
+          },
+          "curve": [
+            {
+              "slot": 1,
+              "delivery": 74.828,
+              "car_all": 42.857,
+              "car_zero": 6.349,
+              "car_mean": 75.547,
+              "miss": 73
+            },
+            {
+              "slot": 2,
+              "delivery": 92.414,
+              "car_all": 71.429,
+              "car_zero": 0,
+              "car_mean": 92.406,
+              "miss": 22
+            },
+            {
+              "slot": 3,
+              "delivery": 96.207,
+              "car_all": 82.54,
+              "car_zero": 0,
+              "car_mean": 95.658,
+              "miss": 11
+            },
+            {
+              "slot": 4,
+              "delivery": 97.241,
+              "car_all": 87.302,
+              "car_zero": 0,
+              "car_mean": 97.245,
+              "miss": 8
+            },
+            {
+              "slot": 5,
+              "delivery": 98.276,
+              "car_all": 92.063,
+              "car_zero": 0,
+              "car_mean": 97.884,
+              "miss": 5
+            }
+          ],
+          "conditional_mean_slot": 1.33,
+          "serial_by_5_10": [
+            58.966,
+            97.241
+          ],
+          "missed_on_fit_s1": 12,
+          "missed_on_fit_s5": 2
+        }
+      },
+      "all": {
+        "n": 290,
+        "cars": 63,
+        "status": {
+          "complete": 285,
+          "unscheduled": 5
+        },
+        "curve": [
+          {
+            "slot": 1,
+            "delivery": 74.828,
+            "car_all": 42.857,
+            "car_zero": 6.349,
+            "car_mean": 75.547,
+            "miss": 73
+          },
+          {
+            "slot": 2,
+            "delivery": 92.414,
+            "car_all": 71.429,
+            "car_zero": 0,
+            "car_mean": 92.406,
+            "miss": 22
+          },
+          {
+            "slot": 3,
+            "delivery": 96.207,
+            "car_all": 82.54,
+            "car_zero": 0,
+            "car_mean": 95.658,
+            "miss": 11
+          },
+          {
+            "slot": 4,
+            "delivery": 97.241,
+            "car_all": 87.302,
+            "car_zero": 0,
+            "car_mean": 97.245,
+            "miss": 8
+          },
+          {
+            "slot": 5,
+            "delivery": 98.276,
+            "car_all": 92.063,
+            "car_zero": 0,
+            "car_mean": 97.884,
+            "miss": 5
+          }
+        ],
+        "conditional_mean_slot": 1.33,
+        "serial_by_5_10": [
+          58.966,
+          97.241
+        ],
+        "missed_on_fit_s1": 12,
+        "missed_on_fit_s5": 2
+      },
+      "absent": {
+        "n": 62,
+        "cars": 33,
+        "status": {
+          "complete": 60,
+          "unscheduled": 2
+        },
+        "curve": [
+          {
+            "slot": 1,
+            "delivery": 77.419,
+            "car_all": 69.697,
+            "car_zero": 15.152,
+            "car_mean": 79.798,
+            "miss": 14
+          },
+          {
+            "slot": 2,
+            "delivery": 91.935,
+            "car_all": 87.879,
+            "car_zero": 6.061,
+            "car_mean": 91.414,
+            "miss": 5
+          },
+          {
+            "slot": 3,
+            "delivery": 96.774,
+            "car_all": 93.939,
+            "car_zero": 3.03,
+            "car_mean": 95.455,
+            "miss": 2
+          },
+          {
+            "slot": 4,
+            "delivery": 96.774,
+            "car_all": 93.939,
+            "car_zero": 3.03,
+            "car_mean": 95.455,
+            "miss": 2
+          },
+          {
+            "slot": 5,
+            "delivery": 96.774,
+            "car_all": 93.939,
+            "car_zero": 3.03,
+            "car_mean": 95.455,
+            "miss": 2
+          }
+        ],
+        "conditional_mean_slot": 1.25,
+        "serial_by_5_10": [
+          64.516,
+          96.774
+        ],
+        "missed_on_fit_s1": 5,
+        "missed_on_fit_s5": 1
+      },
+      "observed": {
+        "n": 228,
+        "cars": 61,
+        "status": {
+          "complete": 225,
+          "unscheduled": 3
+        },
+        "curve": [
+          {
+            "slot": 1,
+            "delivery": 74.123,
+            "car_all": 50.82,
+            "car_zero": 4.918,
+            "car_mean": 78.137,
+            "miss": 59
+          },
+          {
+            "slot": 2,
+            "delivery": 92.544,
+            "car_all": 77.049,
+            "car_zero": 0,
+            "car_mean": 93.62,
+            "miss": 17
+          },
+          {
+            "slot": 3,
+            "delivery": 96.053,
+            "car_all": 85.246,
+            "car_zero": 0,
+            "car_mean": 96.612,
+            "miss": 9
+          },
+          {
+            "slot": 4,
+            "delivery": 97.368,
+            "car_all": 90.164,
+            "car_zero": 0,
+            "car_mean": 98.251,
+            "miss": 6
+          },
+          {
+            "slot": 5,
+            "delivery": 98.684,
+            "car_all": 95.082,
+            "car_zero": 0,
+            "car_mean": 98.989,
+            "miss": 3
+          }
+        ],
+        "conditional_mean_slot": 1.351,
+        "serial_by_5_10": [
+          57.456,
+          97.368
+        ],
+        "missed_on_fit_s1": 10,
+        "missed_on_fit_s5": 2
+      }
+    },
+    "RSMA": {
+      "seeds": {
+        "-1": {
+          "n": 290,
+          "cars": 63,
+          "status": {
+            "complete": 285,
+            "unscheduled": 4,
+            "partial": 1
+          },
+          "curve": [
+            {
+              "slot": 1,
+              "delivery": 80.345,
+              "car_all": 50.794,
+              "car_zero": 6.349,
+              "car_mean": 81.102,
+              "miss": 57
+            },
+            {
+              "slot": 2,
+              "delivery": 94.138,
+              "car_all": 79.365,
+              "car_zero": 0,
+              "car_mean": 94.299,
+              "miss": 17
+            },
+            {
+              "slot": 3,
+              "delivery": 96.552,
+              "car_all": 85.714,
+              "car_zero": 0,
+              "car_mean": 96.187,
+              "miss": 10
+            },
+            {
+              "slot": 4,
+              "delivery": 97.931,
+              "car_all": 90.476,
+              "car_zero": 0,
+              "car_mean": 97.654,
+              "miss": 6
+            },
+            {
+              "slot": 5,
+              "delivery": 98.276,
+              "car_all": 92.063,
+              "car_zero": 0,
+              "car_mean": 97.972,
+              "miss": 5
+            }
+          ],
+          "conditional_mean_slot": 1.246,
+          "serial_by_5_10": [
+            0,
+            0
+          ],
+          "missed_on_fit_s1": 11,
+          "missed_on_fit_s5": 2
+        }
+      },
+      "all": {
+        "n": 290,
+        "cars": 63,
+        "status": {
+          "complete": 285,
+          "unscheduled": 4,
+          "partial": 1
+        },
+        "curve": [
+          {
+            "slot": 1,
+            "delivery": 80.345,
+            "car_all": 50.794,
+            "car_zero": 6.349,
+            "car_mean": 81.102,
+            "miss": 57
+          },
+          {
+            "slot": 2,
+            "delivery": 94.138,
+            "car_all": 79.365,
+            "car_zero": 0,
+            "car_mean": 94.299,
+            "miss": 17
+          },
+          {
+            "slot": 3,
+            "delivery": 96.552,
+            "car_all": 85.714,
+            "car_zero": 0,
+            "car_mean": 96.187,
+            "miss": 10
+          },
+          {
+            "slot": 4,
+            "delivery": 97.931,
+            "car_all": 90.476,
+            "car_zero": 0,
+            "car_mean": 97.654,
+            "miss": 6
+          },
+          {
+            "slot": 5,
+            "delivery": 98.276,
+            "car_all": 92.063,
+            "car_zero": 0,
+            "car_mean": 97.972,
+            "miss": 5
+          }
+        ],
+        "conditional_mean_slot": 1.246,
+        "serial_by_5_10": [
+          0,
+          0
+        ],
+        "missed_on_fit_s1": 11,
+        "missed_on_fit_s5": 2
+      },
+      "absent": {
+        "n": 62,
+        "cars": 33,
+        "status": {
+          "complete": 60,
+          "unscheduled": 1,
+          "partial": 1
+        },
+        "curve": [
+          {
+            "slot": 1,
+            "delivery": 85.484,
+            "car_all": 75.758,
+            "car_zero": 9.091,
+            "car_mean": 85.859,
+            "miss": 9
+          },
+          {
+            "slot": 2,
+            "delivery": 91.935,
+            "car_all": 87.879,
+            "car_zero": 6.061,
+            "car_mean": 91.414,
+            "miss": 5
+          },
+          {
+            "slot": 3,
+            "delivery": 96.774,
+            "car_all": 93.939,
+            "car_zero": 3.03,
+            "car_mean": 95.455,
+            "miss": 2
+          },
+          {
+            "slot": 4,
+            "delivery": 96.774,
+            "car_all": 93.939,
+            "car_zero": 3.03,
+            "car_mean": 95.455,
+            "miss": 2
+          },
+          {
+            "slot": 5,
+            "delivery": 96.774,
+            "car_all": 93.939,
+            "car_zero": 3.03,
+            "car_mean": 95.455,
+            "miss": 2
+          }
+        ],
+        "conditional_mean_slot": 1.167,
+        "serial_by_5_10": [
+          0,
+          0
+        ],
+        "missed_on_fit_s1": 4,
+        "missed_on_fit_s5": 1
+      },
+      "observed": {
+        "n": 228,
+        "cars": 61,
+        "status": {
+          "complete": 225,
+          "unscheduled": 3
+        },
+        "curve": [
+          {
+            "slot": 1,
+            "delivery": 78.947,
+            "car_all": 57.377,
+            "car_zero": 6.557,
+            "car_mean": 81.962,
+            "miss": 48
+          },
+          {
+            "slot": 2,
+            "delivery": 94.737,
+            "car_all": 85.246,
+            "car_zero": 0,
+            "car_mean": 95.656,
+            "miss": 12
+          },
+          {
+            "slot": 3,
+            "delivery": 96.491,
+            "car_all": 88.525,
+            "car_zero": 0,
+            "car_mean": 97.158,
+            "miss": 8
+          },
+          {
+            "slot": 4,
+            "delivery": 98.246,
+            "car_all": 93.443,
+            "car_zero": 0,
+            "car_mean": 98.866,
+            "miss": 4
+          },
+          {
+            "slot": 5,
+            "delivery": 98.684,
+            "car_all": 95.082,
+            "car_zero": 0,
+            "car_mean": 99.194,
+            "miss": 3
+          }
+        ],
+        "conditional_mean_slot": 1.267,
+        "serial_by_5_10": [
+          0,
+          0
+        ],
+        "missed_on_fit_s1": 10,
+        "missed_on_fit_s5": 2
+      }
+    },
+    "bc_K5r": {
+      "seeds": {
+        "0": {
+          "n": 290,
+          "cars": 63,
+          "status": {
+            "complete": 287,
+            "unscheduled": 3
+          },
+          "curve": [
+            {
+              "slot": 1,
+              "delivery": 76.897,
+              "car_all": 47.619,
+              "car_zero": 9.524,
+              "car_mean": 77.398,
+              "miss": 67
+            },
+            {
+              "slot": 2,
+              "delivery": 93.793,
+              "car_all": 76.19,
+              "car_zero": 0,
+              "car_mean": 93.12,
+              "miss": 18
+            },
+            {
+              "slot": 3,
+              "delivery": 96.552,
+              "car_all": 84.127,
+              "car_zero": 0,
+              "car_mean": 95.923,
+              "miss": 10
+            },
+            {
+              "slot": 4,
+              "delivery": 97.586,
+              "car_all": 88.889,
+              "car_zero": 0,
+              "car_mean": 97.51,
+              "miss": 7
+            },
+            {
+              "slot": 5,
+              "delivery": 98.966,
+              "car_all": 95.238,
+              "car_zero": 0,
+              "car_mean": 98.942,
+              "miss": 3
+            }
+          ],
+          "conditional_mean_slot": 1.314,
+          "serial_by_5_10": [
+            0.345,
+            78.621
+          ],
+          "missed_on_fit_s1": 12,
+          "missed_on_fit_s5": 2
+        },
+        "1": {
+          "n": 290,
+          "cars": 63,
+          "status": {
+            "complete": 285,
+            "unscheduled": 4,
+            "partial": 1
+          },
+          "curve": [
+            {
+              "slot": 1,
+              "delivery": 77.931,
+              "car_all": 49.206,
+              "car_zero": 6.349,
+              "car_mean": 79.25,
+              "miss": 64
+            },
+            {
+              "slot": 2,
+              "delivery": 94.138,
+              "car_all": 77.778,
+              "car_zero": 0,
+              "car_mean": 93.649,
+              "miss": 17
+            },
+            {
+              "slot": 3,
+              "delivery": 96.552,
+              "car_all": 85.714,
+              "car_zero": 0,
+              "car_mean": 96.187,
+              "miss": 10
+            },
+            {
+              "slot": 4,
+              "delivery": 97.586,
+              "car_all": 88.889,
+              "car_zero": 0,
+              "car_mean": 97.51,
+              "miss": 7
+            },
+            {
+              "slot": 5,
+              "delivery": 98.276,
+              "car_all": 92.063,
+              "car_zero": 0,
+              "car_mean": 97.831,
+              "miss": 5
+            }
+          ],
+          "conditional_mean_slot": 1.274,
+          "serial_by_5_10": [
+            0.345,
+            68.966
+          ],
+          "missed_on_fit_s1": 12,
+          "missed_on_fit_s5": 2
+        },
+        "2": {
+          "n": 290,
+          "cars": 63,
+          "status": {
+            "complete": 286,
+            "unscheduled": 3,
+            "partial": 1
+          },
+          "curve": [
+            {
+              "slot": 1,
+              "delivery": 76.897,
+              "car_all": 47.619,
+              "car_zero": 9.524,
+              "car_mean": 77.278,
+              "miss": 67
+            },
+            {
+              "slot": 2,
+              "delivery": 93.448,
+              "car_all": 76.19,
+              "car_zero": 0,
+              "car_mean": 93.452,
+              "miss": 19
+            },
+            {
+              "slot": 3,
+              "delivery": 96.207,
+              "car_all": 84.127,
+              "car_zero": 0,
+              "car_mean": 95.394,
+              "miss": 11
+            },
+            {
+              "slot": 4,
+              "delivery": 97.586,
+              "car_all": 88.889,
+              "car_zero": 0,
+              "car_mean": 97.298,
+              "miss": 7
+            },
+            {
+              "slot": 5,
+              "delivery": 98.621,
+              "car_all": 93.651,
+              "car_zero": 0,
+              "car_mean": 98.148,
+              "miss": 4
+            }
+          ],
+          "conditional_mean_slot": 1.308,
+          "serial_by_5_10": [
+            0.345,
+            78.276
+          ],
+          "missed_on_fit_s1": 12,
+          "missed_on_fit_s5": 2
+        },
+        "3": {
+          "n": 290,
+          "cars": 63,
+          "status": {
+            "complete": 286,
+            "unscheduled": 3,
+            "partial": 1
+          },
+          "curve": [
+            {
+              "slot": 1,
+              "delivery": 77.931,
+              "car_all": 49.206,
+              "car_zero": 7.937,
+              "car_mean": 78.865,
+              "miss": 64
+            },
+            {
+              "slot": 2,
+              "delivery": 93.793,
+              "car_all": 77.778,
+              "car_zero": 0,
+              "car_mean": 94.034,
+              "miss": 18
+            },
+            {
+              "slot": 3,
+              "delivery": 96.207,
+              "car_all": 84.127,
+              "car_zero": 0,
+              "car_mean": 95.394,
+              "miss": 11
+            },
+            {
+              "slot": 4,
+              "delivery": 97.931,
+              "car_all": 90.476,
+              "car_zero": 0,
+              "car_mean": 97.827,
+              "miss": 6
+            },
+            {
+              "slot": 5,
+              "delivery": 98.621,
+              "car_all": 93.651,
+              "car_zero": 0,
+              "car_mean": 98.148,
+              "miss": 4
+            }
+          ],
+          "conditional_mean_slot": 1.29,
+          "serial_by_5_10": [
+            0,
+            80.345
+          ],
+          "missed_on_fit_s1": 12,
+          "missed_on_fit_s5": 2
+        },
+        "4": {
+          "n": 290,
+          "cars": 63,
+          "status": {
+            "complete": 284,
+            "unscheduled": 5,
+            "partial": 1
+          },
+          "curve": [
+            {
+              "slot": 1,
+              "delivery": 77.931,
+              "car_all": 49.206,
+              "car_zero": 7.937,
+              "car_mean": 78.865,
+              "miss": 64
+            },
+            {
+              "slot": 2,
+              "delivery": 93.448,
+              "car_all": 77.778,
+              "car_zero": 0,
+              "car_mean": 93.77,
+              "miss": 19
+            },
+            {
+              "slot": 3,
+              "delivery": 96.552,
+              "car_all": 85.714,
+              "car_zero": 0,
+              "car_mean": 96.187,
+              "miss": 10
+            },
+            {
+              "slot": 4,
+              "delivery": 97.586,
+              "car_all": 88.889,
+              "car_zero": 0,
+              "car_mean": 97.51,
+              "miss": 7
+            },
+            {
+              "slot": 5,
+              "delivery": 97.931,
+              "car_all": 90.476,
+              "car_zero": 0,
+              "car_mean": 97.686,
+              "miss": 6
+            }
+          ],
+          "conditional_mean_slot": 1.268,
+          "serial_by_5_10": [
+            0.345,
+            78.966
+          ],
+          "missed_on_fit_s1": 12,
+          "missed_on_fit_s5": 2
+        },
+        "5": {
+          "n": 290,
+          "cars": 63,
+          "status": {
+            "complete": 287,
+            "unscheduled": 3
+          },
+          "curve": [
+            {
+              "slot": 1,
+              "delivery": 77.931,
+              "car_all": 49.206,
+              "car_zero": 6.349,
+              "car_mean": 79.25,
+              "miss": 64
+            },
+            {
+              "slot": 2,
+              "delivery": 94.138,
+              "car_all": 77.778,
+              "car_zero": 0,
+              "car_mean": 93.649,
+              "miss": 17
+            },
+            {
+              "slot": 3,
+              "delivery": 96.207,
+              "car_all": 84.127,
+              "car_zero": 0,
+              "car_mean": 95.394,
+              "miss": 11
+            },
+            {
+              "slot": 4,
+              "delivery": 97.586,
+              "car_all": 88.889,
+              "car_zero": 0,
+              "car_mean": 97.51,
+              "miss": 7
+            },
+            {
+              "slot": 5,
+              "delivery": 98.966,
+              "car_all": 95.238,
+              "car_zero": 0,
+              "car_mean": 98.942,
+              "miss": 3
+            }
+          ],
+          "conditional_mean_slot": 1.303,
+          "serial_by_5_10": [
+            4.828,
+            78.966
+          ],
+          "missed_on_fit_s1": 12,
+          "missed_on_fit_s5": 2
+        }
+      },
+      "all": {
+        "n": 1740,
+        "cars": 378,
+        "status": {
+          "complete": 1715,
+          "unscheduled": 21,
+          "partial": 4
+        },
+        "curve": [
+          {
+            "slot": 1,
+            "delivery": 77.586,
+            "car_all": 48.677,
+            "car_zero": 7.937,
+            "car_mean": 78.485,
+            "miss": 390
+          },
+          {
+            "slot": 2,
+            "delivery": 93.793,
+            "car_all": 77.249,
+            "car_zero": 0,
+            "car_mean": 93.613,
+            "miss": 108
+          },
+          {
+            "slot": 3,
+            "delivery": 96.379,
+            "car_all": 84.656,
+            "car_zero": 0,
+            "car_mean": 95.746,
+            "miss": 63
+          },
+          {
+            "slot": 4,
+            "delivery": 97.644,
+            "car_all": 89.153,
+            "car_zero": 0,
+            "car_mean": 97.528,
+            "miss": 41
+          },
+          {
+            "slot": 5,
+            "delivery": 98.563,
+            "car_all": 93.386,
+            "car_zero": 0,
+            "car_mean": 98.283,
+            "miss": 25
+          }
+        ],
+        "conditional_mean_slot": 1.293,
+        "serial_by_5_10": [
+          1.034,
+          77.356
+        ],
+        "missed_on_fit_s1": 72,
+        "missed_on_fit_s5": 12
+      },
+      "absent": {
+        "n": 372,
+        "cars": 198,
+        "status": {
+          "complete": 362,
+          "unscheduled": 6,
+          "partial": 4
+        },
+        "curve": [
+          {
+            "slot": 1,
+            "delivery": 79.032,
+            "car_all": 72.727,
+            "car_zero": 12.121,
+            "car_mean": 82.828,
+            "miss": 78
+          },
+          {
+            "slot": 2,
+            "delivery": 91.667,
+            "car_all": 87.374,
+            "car_zero": 6.061,
+            "car_mean": 91.288,
+            "miss": 31
+          },
+          {
+            "slot": 3,
+            "delivery": 96.774,
+            "car_all": 93.939,
+            "car_zero": 3.03,
+            "car_mean": 95.455,
+            "miss": 12
+          },
+          {
+            "slot": 4,
+            "delivery": 96.774,
+            "car_all": 93.939,
+            "car_zero": 3.03,
+            "car_mean": 95.455,
+            "miss": 12
+          },
+          {
+            "slot": 5,
+            "delivery": 97.312,
+            "car_all": 94.949,
+            "car_zero": 2.02,
+            "car_mean": 96.465,
+            "miss": 10
+          }
+        ],
+        "conditional_mean_slot": 1.257,
+        "serial_by_5_10": [
+          0.538,
+          79.032
+        ],
+        "missed_on_fit_s1": 30,
+        "missed_on_fit_s5": 4
+      },
+      "observed": {
+        "n": 1368,
+        "cars": 366,
+        "status": {
+          "complete": 1353,
+          "unscheduled": 15
+        },
+        "curve": [
+          {
+            "slot": 1,
+            "delivery": 77.193,
+            "car_all": 56.831,
+            "car_zero": 6.557,
+            "car_mean": 80.926,
+            "miss": 312
+          },
+          {
+            "slot": 2,
+            "delivery": 94.371,
+            "car_all": 83.06,
+            "car_zero": 0,
+            "car_mean": 94.929,
+            "miss": 77
+          },
+          {
+            "slot": 3,
+            "delivery": 96.272,
+            "car_all": 87.432,
+            "car_zero": 0,
+            "car_mean": 96.703,
+            "miss": 51
+          },
+          {
+            "slot": 4,
+            "delivery": 97.88,
+            "car_all": 92.077,
+            "car_zero": 0,
+            "car_mean": 98.679,
+            "miss": 29
+          },
+          {
+            "slot": 5,
+            "delivery": 98.904,
+            "car_all": 95.902,
+            "car_zero": 0,
+            "car_mean": 99.255,
+            "miss": 15
+          }
+        ],
+        "conditional_mean_slot": 1.302,
+        "serial_by_5_10": [
+          1.17,
+          76.901
+        ],
+        "missed_on_fit_s1": 60,
+        "missed_on_fit_s5": 12
+      }
+    },
+    "heur95_K5r": {
+      "seeds": {
+        "-1": {
+          "n": 290,
+          "cars": 63,
+          "status": {
+            "complete": 285,
+            "unscheduled": 5
+          },
+          "curve": [
+            {
+              "slot": 1,
+              "delivery": 77.586,
+              "car_all": 47.619,
+              "car_zero": 6.349,
+              "car_mean": 78.457,
+              "miss": 65
+            },
+            {
+              "slot": 2,
+              "delivery": 93.793,
+              "car_all": 76.19,
+              "car_zero": 0,
+              "car_mean": 93.332,
+              "miss": 18
+            },
+            {
+              "slot": 3,
+              "delivery": 96.552,
+              "car_all": 84.127,
+              "car_zero": 0,
+              "car_mean": 96.134,
+              "miss": 10
+            },
+            {
+              "slot": 4,
+              "delivery": 97.586,
+              "car_all": 88.889,
+              "car_zero": 0,
+              "car_mean": 97.39,
+              "miss": 7
+            },
+            {
+              "slot": 5,
+              "delivery": 98.276,
+              "car_all": 92.063,
+              "car_zero": 0,
+              "car_mean": 97.884,
+              "miss": 5
+            }
+          ],
+          "conditional_mean_slot": 1.281,
+          "serial_by_5_10": [
+            33.448,
+            88.621
+          ],
+          "missed_on_fit_s1": 12,
+          "missed_on_fit_s5": 2
+        }
+      },
+      "all": {
+        "n": 290,
+        "cars": 63,
+        "status": {
+          "complete": 285,
+          "unscheduled": 5
+        },
+        "curve": [
+          {
+            "slot": 1,
+            "delivery": 77.586,
+            "car_all": 47.619,
+            "car_zero": 6.349,
+            "car_mean": 78.457,
+            "miss": 65
+          },
+          {
+            "slot": 2,
+            "delivery": 93.793,
+            "car_all": 76.19,
+            "car_zero": 0,
+            "car_mean": 93.332,
+            "miss": 18
+          },
+          {
+            "slot": 3,
+            "delivery": 96.552,
+            "car_all": 84.127,
+            "car_zero": 0,
+            "car_mean": 96.134,
+            "miss": 10
+          },
+          {
+            "slot": 4,
+            "delivery": 97.586,
+            "car_all": 88.889,
+            "car_zero": 0,
+            "car_mean": 97.39,
+            "miss": 7
+          },
+          {
+            "slot": 5,
+            "delivery": 98.276,
+            "car_all": 92.063,
+            "car_zero": 0,
+            "car_mean": 97.884,
+            "miss": 5
+          }
+        ],
+        "conditional_mean_slot": 1.281,
+        "serial_by_5_10": [
+          33.448,
+          88.621
+        ],
+        "missed_on_fit_s1": 12,
+        "missed_on_fit_s5": 2
+      },
+      "absent": {
+        "n": 62,
+        "cars": 33,
+        "status": {
+          "complete": 60,
+          "unscheduled": 2
+        },
+        "curve": [
+          {
+            "slot": 1,
+            "delivery": 79.032,
+            "car_all": 72.727,
+            "car_zero": 12.121,
+            "car_mean": 82.828,
+            "miss": 13
+          },
+          {
+            "slot": 2,
+            "delivery": 91.935,
+            "car_all": 87.879,
+            "car_zero": 6.061,
+            "car_mean": 91.414,
+            "miss": 5
+          },
+          {
+            "slot": 3,
+            "delivery": 96.774,
+            "car_all": 93.939,
+            "car_zero": 3.03,
+            "car_mean": 95.455,
+            "miss": 2
+          },
+          {
+            "slot": 4,
+            "delivery": 96.774,
+            "car_all": 93.939,
+            "car_zero": 3.03,
+            "car_mean": 95.455,
+            "miss": 2
+          },
+          {
+            "slot": 5,
+            "delivery": 96.774,
+            "car_all": 93.939,
+            "car_zero": 3.03,
+            "car_mean": 95.455,
+            "miss": 2
+          }
+        ],
+        "conditional_mean_slot": 1.233,
+        "serial_by_5_10": [
+          45.161,
+          91.935
+        ],
+        "missed_on_fit_s1": 5,
+        "missed_on_fit_s5": 1
+      },
+      "observed": {
+        "n": 228,
+        "cars": 61,
+        "status": {
+          "complete": 225,
+          "unscheduled": 3
+        },
+        "curve": [
+          {
+            "slot": 1,
+            "delivery": 77.193,
+            "car_all": 55.738,
+            "car_zero": 4.918,
+            "car_mean": 80.87,
+            "miss": 52
+          },
+          {
+            "slot": 2,
+            "delivery": 94.298,
+            "car_all": 81.967,
+            "car_zero": 0,
+            "car_mean": 94.713,
+            "miss": 13
+          },
+          {
+            "slot": 3,
+            "delivery": 96.491,
+            "car_all": 86.885,
+            "car_zero": 0,
+            "car_mean": 97.104,
+            "miss": 8
+          },
+          {
+            "slot": 4,
+            "delivery": 97.807,
+            "car_all": 91.803,
+            "car_zero": 0,
+            "car_mean": 98.456,
+            "miss": 5
+          },
+          {
+            "slot": 5,
+            "delivery": 98.684,
+            "car_all": 95.082,
+            "car_zero": 0,
+            "car_mean": 98.989,
+            "miss": 3
+          }
+        ],
+        "conditional_mean_slot": 1.293,
+        "serial_by_5_10": [
+          30.263,
+          87.719
+        ],
+        "missed_on_fit_s1": 10,
+        "missed_on_fit_s5": 2
+      }
+    },
+    "pair_v2_K2r": {
+      "seeds": {
+        "0": {
+          "n": 290,
+          "cars": 63,
+          "status": {
+            "complete": 287,
+            "unscheduled": 3
+          },
+          "curve": [
+            {
+              "slot": 1,
+              "delivery": 78.966,
+              "car_all": 49.206,
+              "car_zero": 7.937,
+              "car_mean": 79.938,
+              "miss": 61
+            },
+            {
+              "slot": 2,
+              "delivery": 93.793,
+              "car_all": 76.19,
+              "car_zero": 0,
+              "car_mean": 93.332,
+              "miss": 18
+            },
+            {
+              "slot": 3,
+              "delivery": 95.862,
+              "car_all": 82.54,
+              "car_zero": 0,
+              "car_mean": 95.076,
+              "miss": 12
+            },
+            {
+              "slot": 4,
+              "delivery": 97.241,
+              "car_all": 87.302,
+              "car_zero": 0,
+              "car_mean": 97.193,
+              "miss": 8
+            },
+            {
+              "slot": 5,
+              "delivery": 98.966,
+              "car_all": 95.238,
+              "car_zero": 0,
+              "car_mean": 98.942,
+              "miss": 3
+            }
+          ],
+          "conditional_mean_slot": 1.303,
+          "serial_by_5_10": [
+            18.966,
+            85.862
+          ],
+          "missed_on_fit_s1": 12,
+          "missed_on_fit_s5": 2
+        },
+        "1": {
+          "n": 290,
+          "cars": 63,
+          "status": {
+            "complete": 287,
+            "unscheduled": 3
+          },
+          "curve": [
+            {
+              "slot": 1,
+              "delivery": 79.31,
+              "car_all": 49.206,
+              "car_zero": 6.349,
+              "car_mean": 80.467,
+              "miss": 60
+            },
+            {
+              "slot": 2,
+              "delivery": 94.138,
+              "car_all": 77.778,
+              "car_zero": 0,
+              "car_mean": 93.649,
+              "miss": 17
+            },
+            {
+              "slot": 3,
+              "delivery": 96.897,
+              "car_all": 85.714,
+              "car_zero": 0,
+              "car_mean": 96.452,
+              "miss": 9
+            },
+            {
+              "slot": 4,
+              "delivery": 97.586,
+              "car_all": 88.889,
+              "car_zero": 0,
+              "car_mean": 97.51,
+              "miss": 7
+            },
+            {
+              "slot": 5,
+              "delivery": 98.966,
+              "car_all": 95.238,
+              "car_zero": 0,
+              "car_mean": 98.942,
+              "miss": 3
+            }
+          ],
+          "conditional_mean_slot": 1.282,
+          "serial_by_5_10": [
+            17.586,
+            88.621
+          ],
+          "missed_on_fit_s1": 12,
+          "missed_on_fit_s5": 2
+        },
+        "2": {
+          "n": 290,
+          "cars": 63,
+          "status": {
+            "complete": 287,
+            "unscheduled": 3
+          },
+          "curve": [
+            {
+              "slot": 1,
+              "delivery": 79.31,
+              "car_all": 49.206,
+              "car_zero": 6.349,
+              "car_mean": 80.467,
+              "miss": 60
+            },
+            {
+              "slot": 2,
+              "delivery": 94.138,
+              "car_all": 77.778,
+              "car_zero": 0,
+              "car_mean": 93.649,
+              "miss": 17
+            },
+            {
+              "slot": 3,
+              "delivery": 96.552,
+              "car_all": 84.127,
+              "car_zero": 0,
+              "car_mean": 95.923,
+              "miss": 10
+            },
+            {
+              "slot": 4,
+              "delivery": 97.586,
+              "car_all": 88.889,
+              "car_zero": 0,
+              "car_mean": 97.51,
+              "miss": 7
+            },
+            {
+              "slot": 5,
+              "delivery": 98.966,
+              "car_all": 95.238,
+              "car_zero": 0,
+              "car_mean": 98.942,
+              "miss": 3
+            }
+          ],
+          "conditional_mean_slot": 1.286,
+          "serial_by_5_10": [
+            30.69,
+            85.517
+          ],
+          "missed_on_fit_s1": 12,
+          "missed_on_fit_s5": 2
+        },
+        "3": {
+          "n": 290,
+          "cars": 63,
+          "status": {
+            "complete": 287,
+            "unscheduled": 3
+          },
+          "curve": [
+            {
+              "slot": 1,
+              "delivery": 78.966,
+              "car_all": 49.206,
+              "car_zero": 6.349,
+              "car_mean": 80.203,
+              "miss": 61
+            },
+            {
+              "slot": 2,
+              "delivery": 93.448,
+              "car_all": 76.19,
+              "car_zero": 0,
+              "car_mean": 93.12,
+              "miss": 19
+            },
+            {
+              "slot": 3,
+              "delivery": 96.207,
+              "car_all": 84.127,
+              "car_zero": 0,
+              "car_mean": 95.394,
+              "miss": 11
+            },
+            {
+              "slot": 4,
+              "delivery": 97.586,
+              "car_all": 88.889,
+              "car_zero": 0,
+              "car_mean": 97.51,
+              "miss": 7
+            },
+            {
+              "slot": 5,
+              "delivery": 98.966,
+              "car_all": 95.238,
+              "car_zero": 0,
+              "car_mean": 98.942,
+              "miss": 3
+            }
+          ],
+          "conditional_mean_slot": 1.3,
+          "serial_by_5_10": [
+            6.207,
+            86.207
+          ],
+          "missed_on_fit_s1": 12,
+          "missed_on_fit_s5": 2
+        },
+        "4": {
+          "n": 290,
+          "cars": 63,
+          "status": {
+            "complete": 287,
+            "unscheduled": 3
+          },
+          "curve": [
+            {
+              "slot": 1,
+              "delivery": 78.966,
+              "car_all": 49.206,
+              "car_zero": 6.349,
+              "car_mean": 80.203,
+              "miss": 61
+            },
+            {
+              "slot": 2,
+              "delivery": 93.103,
+              "car_all": 74.603,
+              "car_zero": 0,
+              "car_mean": 92.803,
+              "miss": 20
+            },
+            {
+              "slot": 3,
+              "delivery": 96.552,
+              "car_all": 85.714,
+              "car_zero": 0,
+              "car_mean": 96.187,
+              "miss": 10
+            },
+            {
+              "slot": 4,
+              "delivery": 97.586,
+              "car_all": 88.889,
+              "car_zero": 0,
+              "car_mean": 97.51,
+              "miss": 7
+            },
+            {
+              "slot": 5,
+              "delivery": 98.966,
+              "car_all": 95.238,
+              "car_zero": 0,
+              "car_mean": 98.942,
+              "miss": 3
+            }
+          ],
+          "conditional_mean_slot": 1.3,
+          "serial_by_5_10": [
+            20.345,
+            84.828
+          ],
+          "missed_on_fit_s1": 12,
+          "missed_on_fit_s5": 2
+        },
+        "5": {
+          "n": 290,
+          "cars": 63,
+          "status": {
+            "complete": 287,
+            "unscheduled": 3
+          },
+          "curve": [
+            {
+              "slot": 1,
+              "delivery": 78.276,
+              "car_all": 47.619,
+              "car_zero": 7.937,
+              "car_mean": 78.88,
+              "miss": 63
+            },
+            {
+              "slot": 2,
+              "delivery": 94.483,
+              "car_all": 77.778,
+              "car_zero": 0,
+              "car_mean": 94.179,
+              "miss": 16
+            },
+            {
+              "slot": 3,
+              "delivery": 96.552,
+              "car_all": 84.127,
+              "car_zero": 0,
+              "car_mean": 95.923,
+              "miss": 10
+            },
+            {
+              "slot": 4,
+              "delivery": 97.586,
+              "car_all": 88.889,
+              "car_zero": 0,
+              "car_mean": 97.51,
+              "miss": 7
+            },
+            {
+              "slot": 5,
+              "delivery": 98.966,
+              "car_all": 95.238,
+              "car_zero": 0,
+              "car_mean": 98.942,
+              "miss": 3
+            }
+          ],
+          "conditional_mean_slot": 1.293,
+          "serial_by_5_10": [
+            16.897,
+            86.207
+          ],
+          "missed_on_fit_s1": 12,
+          "missed_on_fit_s5": 2
+        }
+      },
+      "all": {
+        "n": 1740,
+        "cars": 378,
+        "status": {
+          "complete": 1722,
+          "unscheduled": 18
+        },
+        "curve": [
+          {
+            "slot": 1,
+            "delivery": 78.966,
+            "car_all": 48.942,
+            "car_zero": 6.878,
+            "car_mean": 80.026,
+            "miss": 366
+          },
+          {
+            "slot": 2,
+            "delivery": 93.851,
+            "car_all": 76.72,
+            "car_zero": 0,
+            "car_mean": 93.455,
+            "miss": 107
+          },
+          {
+            "slot": 3,
+            "delivery": 96.437,
+            "car_all": 84.392,
+            "car_zero": 0,
+            "car_mean": 95.826,
+            "miss": 62
+          },
+          {
+            "slot": 4,
+            "delivery": 97.529,
+            "car_all": 88.624,
+            "car_zero": 0,
+            "car_mean": 97.457,
+            "miss": 43
+          },
+          {
+            "slot": 5,
+            "delivery": 98.966,
+            "car_all": 95.238,
+            "car_zero": 0,
+            "car_mean": 98.942,
+            "miss": 18
+          }
+        ],
+        "conditional_mean_slot": 1.294,
+        "serial_by_5_10": [
+          18.448,
+          86.207
+        ],
+        "missed_on_fit_s1": 72,
+        "missed_on_fit_s5": 12
+      },
+      "absent": {
+        "n": 372,
+        "cars": 198,
+        "status": {
+          "complete": 366,
+          "unscheduled": 6
+        },
+        "curve": [
+          {
+            "slot": 1,
+            "delivery": 79.032,
+            "car_all": 72.727,
+            "car_zero": 12.121,
+            "car_mean": 82.828,
+            "miss": 78
+          },
+          {
+            "slot": 2,
+            "delivery": 91.398,
+            "car_all": 86.869,
+            "car_zero": 6.061,
+            "car_mean": 91.162,
+            "miss": 32
+          },
+          {
+            "slot": 3,
+            "delivery": 96.774,
+            "car_all": 93.939,
+            "car_zero": 3.03,
+            "car_mean": 95.455,
+            "miss": 12
+          },
+          {
+            "slot": 4,
+            "delivery": 96.774,
+            "car_all": 93.939,
+            "car_zero": 3.03,
+            "car_mean": 95.455,
+            "miss": 12
+          },
+          {
+            "slot": 5,
+            "delivery": 98.387,
+            "car_all": 96.97,
+            "car_zero": 0,
+            "car_mean": 98.485,
+            "miss": 6
+          }
+        ],
+        "conditional_mean_slot": 1.301,
+        "serial_by_5_10": [
+          22.581,
+          89.247
+        ],
+        "missed_on_fit_s1": 30,
+        "missed_on_fit_s5": 0
+      },
+      "observed": {
+        "n": 1368,
+        "cars": 366,
+        "status": {
+          "complete": 1356,
+          "unscheduled": 12
+        },
+        "curve": [
+          {
+            "slot": 1,
+            "delivery": 78.947,
+            "car_all": 57.104,
+            "car_zero": 5.464,
+            "car_mean": 82.491,
+            "miss": 288
+          },
+          {
+            "slot": 2,
+            "delivery": 94.518,
+            "car_all": 82.514,
+            "car_zero": 0,
+            "car_mean": 94.75,
+            "miss": 75
+          },
+          {
+            "slot": 3,
+            "delivery": 96.345,
+            "car_all": 87.158,
+            "car_zero": 0,
+            "car_mean": 96.785,
+            "miss": 50
+          },
+          {
+            "slot": 4,
+            "delivery": 97.734,
+            "car_all": 91.53,
+            "car_zero": 0,
+            "car_mean": 98.607,
+            "miss": 31
+          },
+          {
+            "slot": 5,
+            "delivery": 99.123,
+            "car_all": 96.721,
+            "car_zero": 0,
+            "car_mean": 99.399,
+            "miss": 12
+          }
+        ],
+        "conditional_mean_slot": 1.292,
+        "serial_by_5_10": [
+          17.325,
+          85.38
+        ],
+        "missed_on_fit_s1": 60,
+        "missed_on_fit_s5": 12
+      }
+    },
+    "pair_v2_K5r": {
+      "seeds": {
+        "0": {
+          "n": 290,
+          "cars": 63,
+          "status": {
+            "complete": 286,
+            "unscheduled": 3,
+            "partial": 1
+          },
+          "curve": [
+            {
+              "slot": 1,
+              "delivery": 79.31,
+              "car_all": 49.206,
+              "car_zero": 7.937,
+              "car_mean": 80.082,
+              "miss": 60
+            },
+            {
+              "slot": 2,
+              "delivery": 94.483,
+              "car_all": 77.778,
+              "car_zero": 0,
+              "car_mean": 94.27,
+              "miss": 16
+            },
+            {
+              "slot": 3,
+              "delivery": 95.862,
+              "car_all": 82.54,
+              "car_zero": 0,
+              "car_mean": 95.076,
+              "miss": 12
+            },
+            {
+              "slot": 4,
+              "delivery": 97.586,
+              "car_all": 88.889,
+              "car_zero": 0,
+              "car_mean": 97.51,
+              "miss": 7
+            },
+            {
+              "slot": 5,
+              "delivery": 98.621,
+              "car_all": 93.651,
+              "car_zero": 0,
+              "car_mean": 98.148,
+              "miss": 4
+            }
+          ],
+          "conditional_mean_slot": 1.276,
+          "serial_by_5_10": [
+            3.793,
+            80.345
+          ],
+          "missed_on_fit_s1": 12,
+          "missed_on_fit_s5": 2
+        },
+        "1": {
+          "n": 290,
+          "cars": 63,
+          "status": {
+            "complete": 286,
+            "unscheduled": 2,
+            "partial": 2
+          },
+          "curve": [
+            {
+              "slot": 1,
+              "delivery": 79.655,
+              "car_all": 49.206,
+              "car_zero": 6.349,
+              "car_mean": 80.611,
+              "miss": 59
+            },
+            {
+              "slot": 2,
+              "delivery": 94.138,
+              "car_all": 79.365,
+              "car_zero": 0,
+              "car_mean": 94.299,
+              "miss": 17
+            },
+            {
+              "slot": 3,
+              "delivery": 96.897,
+              "car_all": 85.714,
+              "car_zero": 0,
+              "car_mean": 96.452,
+              "miss": 9
+            },
+            {
+              "slot": 4,
+              "delivery": 97.586,
+              "car_all": 88.889,
+              "car_zero": 0,
+              "car_mean": 97.51,
+              "miss": 7
+            },
+            {
+              "slot": 5,
+              "delivery": 98.621,
+              "car_all": 93.651,
+              "car_zero": 0,
+              "car_mean": 98.148,
+              "miss": 4
+            }
+          ],
+          "conditional_mean_slot": 1.266,
+          "serial_by_5_10": [
+            3.103,
+            80.345
+          ],
+          "missed_on_fit_s1": 12,
+          "missed_on_fit_s5": 2
+        },
+        "2": {
+          "n": 290,
+          "cars": 63,
+          "status": {
+            "complete": 284,
+            "unscheduled": 3,
+            "partial": 3
+          },
+          "curve": [
+            {
+              "slot": 1,
+              "delivery": 80.0,
+              "car_all": 49.206,
+              "car_zero": 6.349,
+              "car_mean": 80.756,
+              "miss": 58
+            },
+            {
+              "slot": 2,
+              "delivery": 94.138,
+              "car_all": 77.778,
+              "car_zero": 0,
+              "car_mean": 93.649,
+              "miss": 17
+            },
+            {
+              "slot": 3,
+              "delivery": 96.552,
+              "car_all": 84.127,
+              "car_zero": 0,
+              "car_mean": 95.923,
+              "miss": 10
+            },
+            {
+              "slot": 4,
+              "delivery": 97.586,
+              "car_all": 88.889,
+              "car_zero": 0,
+              "car_mean": 97.51,
+              "miss": 7
+            },
+            {
+              "slot": 5,
+              "delivery": 97.931,
+              "car_all": 90.476,
+              "car_zero": 0,
+              "car_mean": 97.686,
+              "miss": 6
+            }
+          ],
+          "conditional_mean_slot": 1.239,
+          "serial_by_5_10": [
+            0,
+            82.069
+          ],
+          "missed_on_fit_s1": 12,
+          "missed_on_fit_s5": 2
+        },
+        "3": {
+          "n": 290,
+          "cars": 63,
+          "status": {
+            "complete": 285,
+            "unscheduled": 4,
+            "partial": 1
+          },
+          "curve": [
+            {
+              "slot": 1,
+              "delivery": 79.655,
+              "car_all": 49.206,
+              "car_zero": 6.349,
+              "car_mean": 80.491,
+              "miss": 59
+            },
+            {
+              "slot": 2,
+              "delivery": 93.448,
+              "car_all": 76.19,
+              "car_zero": 0,
+              "car_mean": 93.12,
+              "miss": 19
+            },
+            {
+              "slot": 3,
+              "delivery": 96.207,
+              "car_all": 84.127,
+              "car_zero": 0,
+              "car_mean": 95.394,
+              "miss": 11
+            },
+            {
+              "slot": 4,
+              "delivery": 97.586,
+              "car_all": 88.889,
+              "car_zero": 0,
+              "car_mean": 97.51,
+              "miss": 7
+            },
+            {
+              "slot": 5,
+              "delivery": 98.276,
+              "car_all": 92.063,
+              "car_zero": 0,
+              "car_mean": 97.831,
+              "miss": 5
+            }
+          ],
+          "conditional_mean_slot": 1.267,
+          "serial_by_5_10": [
+            0.345,
+            82.069
+          ],
+          "missed_on_fit_s1": 12,
+          "missed_on_fit_s5": 2
+        },
+        "4": {
+          "n": 290,
+          "cars": 63,
+          "status": {
+            "complete": 286,
+            "unscheduled": 3,
+            "partial": 1
+          },
+          "curve": [
+            {
+              "slot": 1,
+              "delivery": 79.655,
+              "car_all": 49.206,
+              "car_zero": 6.349,
+              "car_mean": 80.491,
+              "miss": 59
+            },
+            {
+              "slot": 2,
+              "delivery": 93.448,
+              "car_all": 76.19,
+              "car_zero": 0,
+              "car_mean": 93.12,
+              "miss": 19
+            },
+            {
+              "slot": 3,
+              "delivery": 97.241,
+              "car_all": 87.302,
+              "car_zero": 0,
+              "car_mean": 97.245,
+              "miss": 8
+            },
+            {
+              "slot": 4,
+              "delivery": 97.931,
+              "car_all": 90.476,
+              "car_zero": 0,
+              "car_mean": 97.827,
+              "miss": 6
+            },
+            {
+              "slot": 5,
+              "delivery": 98.621,
+              "car_all": 93.651,
+              "car_zero": 0,
+              "car_mean": 98.148,
+              "miss": 4
+            }
+          ],
+          "conditional_mean_slot": 1.266,
+          "serial_by_5_10": [
+            3.103,
+            80.69
+          ],
+          "missed_on_fit_s1": 12,
+          "missed_on_fit_s5": 2
+        },
+        "5": {
+          "n": 290,
+          "cars": 63,
+          "status": {
+            "complete": 285,
+            "unscheduled": 5
+          },
+          "curve": [
+            {
+              "slot": 1,
+              "delivery": 78.621,
+              "car_all": 47.619,
+              "car_zero": 7.937,
+              "car_mean": 79.024,
+              "miss": 62
+            },
+            {
+              "slot": 2,
+              "delivery": 94.138,
+              "car_all": 77.778,
+              "car_zero": 0,
+              "car_mean": 94.563,
+              "miss": 17
+            },
+            {
+              "slot": 3,
+              "delivery": 96.897,
+              "car_all": 85.714,
+              "car_zero": 0,
+              "car_mean": 96.452,
+              "miss": 9
+            },
+            {
+              "slot": 4,
+              "delivery": 97.586,
+              "car_all": 88.889,
+              "car_zero": 0,
+              "car_mean": 97.51,
+              "miss": 7
+            },
+            {
+              "slot": 5,
+              "delivery": 98.276,
+              "car_all": 92.063,
+              "car_zero": 0,
+              "car_mean": 98.48,
+              "miss": 5
+            }
+          ],
+          "conditional_mean_slot": 1.263,
+          "serial_by_5_10": [
+            0,
+            79.31
+          ],
+          "missed_on_fit_s1": 12,
+          "missed_on_fit_s5": 2
+        }
+      },
+      "all": {
+        "n": 1740,
+        "cars": 378,
+        "status": {
+          "complete": 1712,
+          "unscheduled": 20,
+          "partial": 8
+        },
+        "curve": [
+          {
+            "slot": 1,
+            "delivery": 79.483,
+            "car_all": 48.942,
+            "car_zero": 6.878,
+            "car_mean": 80.243,
+            "miss": 357
+          },
+          {
+            "slot": 2,
+            "delivery": 93.966,
+            "car_all": 77.513,
+            "car_zero": 0,
+            "car_mean": 93.837,
+            "miss": 105
+          },
+          {
+            "slot": 3,
+            "delivery": 96.609,
+            "car_all": 84.921,
+            "car_zero": 0,
+            "car_mean": 96.09,
+            "miss": 59
+          },
+          {
+            "slot": 4,
+            "delivery": 97.644,
+            "car_all": 89.153,
+            "car_zero": 0,
+            "car_mean": 97.563,
+            "miss": 41
+          },
+          {
+            "slot": 5,
+            "delivery": 98.391,
+            "car_all": 92.593,
+            "car_zero": 0,
+            "car_mean": 98.074,
+            "miss": 28
+          }
+        ],
+        "conditional_mean_slot": 1.263,
+        "serial_by_5_10": [
+          1.724,
+          80.805
+        ],
+        "missed_on_fit_s1": 72,
+        "missed_on_fit_s5": 12
+      },
+      "absent": {
+        "n": 372,
+        "cars": 198,
+        "status": {
+          "complete": 361,
+          "unscheduled": 6,
+          "partial": 5
+        },
+        "curve": [
+          {
+            "slot": 1,
+            "delivery": 79.839,
+            "car_all": 74.242,
+            "car_zero": 12.121,
+            "car_mean": 83.333,
+            "miss": 75
+          },
+          {
+            "slot": 2,
+            "delivery": 91.398,
+            "car_all": 86.869,
+            "car_zero": 6.061,
+            "car_mean": 91.162,
+            "miss": 32
+          },
+          {
+            "slot": 3,
+            "delivery": 96.774,
+            "car_all": 93.939,
+            "car_zero": 3.03,
+            "car_mean": 95.455,
+            "miss": 12
+          },
+          {
+            "slot": 4,
+            "delivery": 96.774,
+            "car_all": 93.939,
+            "car_zero": 3.03,
+            "car_mean": 95.455,
+            "miss": 12
+          },
+          {
+            "slot": 5,
+            "delivery": 97.043,
+            "car_all": 94.444,
+            "car_zero": 2.525,
+            "car_mean": 95.96,
+            "miss": 11
+          }
+        ],
+        "conditional_mean_slot": 1.241,
+        "serial_by_5_10": [
+          4.301,
+          82.258
+        ],
+        "missed_on_fit_s1": 30,
+        "missed_on_fit_s5": 5
+      },
+      "observed": {
+        "n": 1368,
+        "cars": 366,
+        "status": {
+          "complete": 1351,
+          "partial": 3,
+          "unscheduled": 14
+        },
+        "curve": [
+          {
+            "slot": 1,
+            "delivery": 79.386,
+            "car_all": 57.104,
+            "car_zero": 5.464,
+            "car_mean": 82.696,
+            "miss": 282
+          },
+          {
+            "slot": 2,
+            "delivery": 94.664,
+            "car_all": 83.333,
+            "car_zero": 0,
+            "car_mean": 95.134,
+            "miss": 73
+          },
+          {
+            "slot": 3,
+            "delivery": 96.564,
+            "car_all": 87.705,
+            "car_zero": 0,
+            "car_mean": 97.058,
+            "miss": 47
+          },
+          {
+            "slot": 4,
+            "delivery": 97.88,
+            "car_all": 92.077,
+            "car_zero": 0,
+            "car_mean": 98.716,
+            "miss": 29
+          },
+          {
+            "slot": 5,
+            "delivery": 98.757,
+            "car_all": 95.355,
+            "car_zero": 0,
+            "car_mean": 99.167,
+            "miss": 17
+          }
+        ],
+        "conditional_mean_slot": 1.269,
+        "serial_by_5_10": [
+          1.023,
+          80.409
+        ],
+        "missed_on_fit_s1": 60,
+        "missed_on_fit_s5": 12
+      }
+    }
+  },
+  "pair_vs": {
+    "Common": [
+      [
+        86,
+        5
+      ],
+      [
+        39,
+        12
+      ],
+      [
+        11,
+        4
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        7,
+        5
+      ]
+    ],
+    "RSMA": [
+      [
+        24,
+        39
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        7,
+        5
+      ]
+    ],
+    "heur95_K5r": [
+      [
+        39,
+        6
+      ],
+      [
+        10,
+        7
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        7,
+        5
+      ]
+    ],
+    "bc_K5r": [
+      [
+        36,
+        3
+      ],
+      [
+        12,
+        9
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        6
+      ]
+    ],
+    "pair_v2_K2r": [
+      [
+        9,
+        0
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        10
+      ]
+    ]
+  }
+}

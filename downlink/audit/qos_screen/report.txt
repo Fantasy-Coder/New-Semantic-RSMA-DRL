@@ -1,0 +1,25 @@
+{'scenes': 21, 'vehicles': 70, 'with_demand': 63, 'pairs': 290, 'near_now': 241, 'no_local': 62, 'excluded': 0, 'nonempty': 21, 'median_frame_bits': 1296, 'median_c_cap': 1912, 'predicted_fit': 16, 'fits': 16}
+rates in %, per request or vehicle. counts pooled across seeds. miss: excluded / unscheduled / lost / partial
+Common all n=290 bySlot=[74.828, 92.414, 96.207, 97.241, 98.276] carAll/zero/mean@5=92.063/0/97.884 miss=[0, 5, 0, 0] serial5/10=[58.966, 97.241] fitButMiss1/5=12/2
+Common absent n=62 bySlot=[77.419, 91.935, 96.774, 96.774, 96.774] carAll/zero/mean@5=93.939/3.03/95.455 miss=[0, 2, 0, 0] serial5/10=[64.516, 96.774] fitButMiss1/5=5/1
+Common observed n=228 bySlot=[74.123, 92.544, 96.053, 97.368, 98.684] carAll/zero/mean@5=95.082/0/98.989 miss=[0, 3, 0, 0] serial5/10=[57.456, 97.368] fitButMiss1/5=10/2
+RSMA all n=290 bySlot=[80.345, 94.138, 96.552, 97.931, 98.276] carAll/zero/mean@5=92.063/0/97.972 miss=[0, 4, 0, 1] serial5/10=[0, 0] fitButMiss1/5=11/2
+RSMA absent n=62 bySlot=[85.484, 91.935, 96.774, 96.774, 96.774] carAll/zero/mean@5=93.939/3.03/95.455 miss=[0, 1, 0, 1] serial5/10=[0, 0] fitButMiss1/5=4/1
+RSMA observed n=228 bySlot=[78.947, 94.737, 96.491, 98.246, 98.684] carAll/zero/mean@5=95.082/0/99.194 miss=[0, 3, 0, 0] serial5/10=[0, 0] fitButMiss1/5=10/2
+bc_K5r all n=1740 bySlot=[77.586, 93.793, 96.379, 97.644, 98.563] carAll/zero/mean@5=93.386/0/98.283 miss=[0, 21, 0, 4] serial5/10=[1.034, 77.356] fitButMiss1/5=72/12
+bc_K5r absent n=372 bySlot=[79.032, 91.667, 96.774, 96.774, 97.312] carAll/zero/mean@5=94.949/2.02/96.465 miss=[0, 6, 0, 4] serial5/10=[0.538, 79.032] fitButMiss1/5=30/4
+bc_K5r observed n=1368 bySlot=[77.193, 94.371, 96.272, 97.88, 98.904] carAll/zero/mean@5=95.902/0/99.255 miss=[0, 15, 0, 0] serial5/10=[1.17, 76.901] fitButMiss1/5=60/12
+heur95_K5r all n=290 bySlot=[77.586, 93.793, 96.552, 97.586, 98.276] carAll/zero/mean@5=92.063/0/97.884 miss=[0, 5, 0, 0] serial5/10=[33.448, 88.621] fitButMiss1/5=12/2
+heur95_K5r absent n=62 bySlot=[79.032, 91.935, 96.774, 96.774, 96.774] carAll/zero/mean@5=93.939/3.03/95.455 miss=[0, 2, 0, 0] serial5/10=[45.161, 91.935] fitButMiss1/5=5/1
+heur95_K5r observed n=228 bySlot=[77.193, 94.298, 96.491, 97.807, 98.684] carAll/zero/mean@5=95.082/0/98.989 miss=[0, 3, 0, 0] serial5/10=[30.263, 87.719] fitButMiss1/5=10/2
+pair_v2_K2r all n=1740 bySlot=[78.966, 93.851, 96.437, 97.529, 98.966] carAll/zero/mean@5=95.238/0/98.942 miss=[0, 18, 0, 0] serial5/10=[18.448, 86.207] fitButMiss1/5=72/12
+pair_v2_K2r absent n=372 bySlot=[79.032, 91.398, 96.774, 96.774, 98.387] carAll/zero/mean@5=96.97/0/98.485 miss=[0, 6, 0, 0] serial5/10=[22.581, 89.247] fitButMiss1/5=30/0
+pair_v2_K2r observed n=1368 bySlot=[78.947, 94.518, 96.345, 97.734, 99.123] carAll/zero/mean@5=96.721/0/99.399 miss=[0, 12, 0, 0] serial5/10=[17.325, 85.38] fitButMiss1/5=60/12
+pair_v2_K5r all n=1740 bySlot=[79.483, 93.966, 96.609, 97.644, 98.391] carAll/zero/mean@5=92.593/0/98.074 miss=[0, 20, 0, 8] serial5/10=[1.724, 80.805] fitButMiss1/5=72/12
+pair_v2_K5r absent n=372 bySlot=[79.839, 91.398, 96.774, 96.774, 97.043] carAll/zero/mean@5=94.444/2.525/95.96 miss=[0, 6, 0, 5] serial5/10=[4.301, 82.258] fitButMiss1/5=30/5
+pair_v2_K5r observed n=1368 bySlot=[79.386, 94.664, 96.564, 97.88, 98.757] carAll/zero/mean@5=95.355/0/99.167 miss=[0, 14, 0, 3] serial5/10=[1.023, 80.409] fitButMiss1/5=60/12
+pair_v2_K5r vs Common [only pair, only other] by deadline, same 6x requests [[86, 5], [39, 12], [11, 4], [7, 0], [7, 5]]
+pair_v2_K5r vs RSMA [only pair, only other] by deadline, same 6x requests [[24, 39], [6, 9], [7, 6], [1, 6], [7, 5]]
+pair_v2_K5r vs heur95_K5r [only pair, only other] by deadline, same 6x requests [[39, 6], [10, 7], [6, 5], [7, 6], [7, 5]]
+pair_v2_K5r vs bc_K5r [only pair, only other] by deadline, same 6x requests [[36, 3], [12, 9], [7, 3], [2, 2], [3, 6]]
+pair_v2_K5r vs pair_v2_K2r [only pair, only other] by deadline, same 6x requests [[9, 0], [5, 3], [3, 0], [2, 0], [0, 10]]
