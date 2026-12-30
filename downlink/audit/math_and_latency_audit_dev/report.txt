@@ -1,0 +1,31 @@
+=== DEV MATH-CONSISTENCY AUDIT & CPU LATENCY BREAKDOWN (pair_v2_K5r, 6 seeds, 0 holdout touched) ===
+Slot-5 M-action refine checked: 202
+  Strict refine_lexico vs prior guarded-refine diffs: 0 (0.00%)
+Slot-5 critical completions via hull (j==2) only (not box j==1): 0
+
+=== LATENCY MICRO-BREAKDOWN: ALL ACTIVE SLOTS (n=3038) [ms] ===
+stage      | mean    | P50     | P95     | share% 
+encode     |   0.466 |   0.000 |   2.701 |   14.1%
+post       |   0.125 |   0.120 |   0.177 |    3.8%
+observe    |   0.274 |   0.255 |   0.430 |    8.3%
+net_topk   |   1.152 |   1.099 |   1.739 |   34.8%
+beam_cap   |   0.881 |   0.832 |   1.308 |   26.6%
+select     |   0.205 |   0.177 |   0.414 |    6.2%
+refine     |   0.179 |   0.000 |   0.678 |    5.4%
+wire       |   0.017 |   0.015 |   0.027 |    0.5%
+total      |   3.311 |   2.868 |   6.048 |  100.0%
+
+=== LATENCY MICRO-BREAKDOWN: 5-CAR ACTIVE SLOTS (n=150) [ms] ===
+stage      | mean    | P50     | P95     | share% 
+encode     |   0.742 |   0.000 |   3.808 |   17.8%
+post       |   0.144 |   0.139 |   0.211 |    3.4%
+observe    |   0.408 |   0.397 |   0.578 |    9.8%
+net_topk   |   1.398 |   1.317 |   2.247 |   33.5%
+beam_cap   |   0.957 |   0.904 |   1.335 |   22.9%
+select     |   0.445 |   0.410 |   0.654 |   10.7%
+refine     |   0.045 |   0.000 |   0.000 |    1.1%
+wire       |   0.023 |   0.021 |   0.035 |    0.5%
+total      |   4.175 |   3.340 |   7.708 |  100.0%
+
+Slot-0 total (incl. ExtraTrees encode, n=630): mean=5.390 ms, P50=5.189 ms, P95=7.523 ms
+Slot-1..4 total (no encode,            n=2408): mean=2.768 ms, P50=2.679 ms, P95=3.878 ms
