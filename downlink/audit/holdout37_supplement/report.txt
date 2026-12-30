@@ -1,0 +1,37 @@
+=== HOLDOUT37 CONFIRMATORY SUPPLEMENT (order[15:], 185 snaps / 37 scenes) ===
+NOTE: Previously-viewed 37 scenes — confirmatory supplement ONLY, NOT a fresh blind test.
+Frozen physical layer: microMix, 4 GHz/20 MHz, 2.261 mW/RB, 9 dB NF, err=0.02, SIC res=1e-4 (40 dB).
+
+=== Part A: Multiple-Access Baselines (Graded, NoFB-Rel, fair 2U-NOMA) ===
+policy    | meanIoU  | near15m  | P10   | sentC/P    | effC/P     | effC%  | sm/df   | outC/P 
+OMA-TDMA  |  53.422% |  55.425% | 39.35 |    0/8308  |    0/5831  |   0.0% |   0/0   |   0/32 
+SDMA      |  53.650% |  57.273% | 39.85 |    0/8757  |    0/5701  |   0.0% |   0/0   |   0/184
+NOMA-2U   |  54.101% |  57.697% | 40.28 |    0/8319  |    0/6036  |   0.0% |   0/0   |   0/35 
+Common    |  55.658% |  58.523% | 41.34 | 6461/0     | 9709/0     | 100.0% |   0/0   |  64/0  
+Switch    |  55.976% |  58.836% | 41.82 | 5231/2586  | 8390/1834  |  82.1% |   0/78  |  53/35 
+RSMA      |  56.210% |  59.101% | 41.82 | 4811/4019  | 7566/2810  |  72.9% | 313/212 |  73/108
+
+  Paired diffs vs RSMA (37-scene level, 95% t-CI, W/T/L, two-sided sign & Wilcoxon p):
+    RSMA - OMA-TDMA (meanIoU): +2.788 pp [+2.236, +3.339] W/T/L=37/0/0 sign_p=0.0000 wilc_p=0.0000
+    RSMA - SDMA     (meanIoU): +2.559 pp [+1.992, +3.127] W/T/L=37/0/0 sign_p=0.0000 wilc_p=0.0000
+    RSMA - NOMA-2U  (meanIoU): +2.109 pp [+1.540, +2.677] W/T/L=37/0/0 sign_p=0.0000 wilc_p=0.0000
+    RSMA - Common   (meanIoU): +0.551 pp [+0.372, +0.730] W/T/L=30/0/7 sign_p=0.0002 wilc_p=0.0000
+    RSMA - Common   (near15m): +0.578 pp [+0.356, +0.799] W/T/L=31/1/5 sign_p=0.0000 wilc_p=0.0000
+    RSMA - Switch   (meanIoU): +0.234 pp [+0.115, +0.352] W/T/L=24/1/12 sign_p=0.0652 wilc_p=0.0009
+    RSMA - Switch   (near15m): +0.265 pp [+0.162, +0.368] W/T/L=28/2/7 sign_p=0.0005 wilc_p=0.0000
+
+=== Part B: Semantic Ablations under frozen RSMA ===
+variant      | meanIoU  | near15m  | s1    s5    | sent/sn | eff/sn  | box/hull 
+Full-2D-zlib |  51.837% |  56.878% | 48.33 54.53 |    9690 |   11718 |    0/3613
+Box-Only     |  55.064% |  57.170% | 53.56 55.54 |    3038 |    3044 | 5866/0   
+Hull-Only    |  54.633% |  58.290% | 50.19 57.52 |    7961 |    9885 |    0/5196
+Dist-Only    |  55.836% |  58.741% | 52.21 57.89 |    9196 |   12266 | 5112/5774
+NoFB-NoRel   |  56.691% |  58.508% | 53.65 58.22 |    9270 |   11972 | 6221/4729
+NoFB-Rel     |  56.210% |  59.101% | 53.50 57.79 |    8830 |   10376 | 4920/4172
+
+  Paired diffs vs NoFB-Rel (37-scene level, 95% t-CI, W/T/L, sign_p, wilc_p):
+    NoFB-Rel - Full-2D-zlib: IoU +4.373 [+3.680,+5.066] 36/0/1 p=0.0000 | near15m +2.222 [+1.416,+3.029] 29/0/8 p=0.0000
+    NoFB-Rel - Box-Only    : IoU +1.145 [+0.766,+1.524] 32/0/5 p=0.0000 | near15m +1.931 [+1.338,+2.524] 32/0/5 p=0.0000
+    NoFB-Rel - Hull-Only   : IoU +1.577 [+1.154,+2.000] 33/0/4 p=0.0000 | near15m +0.811 [+0.337,+1.284] 28/0/9 p=0.0007
+    NoFB-Rel - Dist-Only   : IoU +0.374 [+0.162,+0.586] 26/0/11 p=0.0019 | near15m +0.360 [+0.153,+0.568] 24/0/13 p=0.0023
+    NoFB-Rel - NoFB-NoRel  : IoU -0.482 [-0.634,-0.329] 5/0/32 p=0.0000 | near15m +0.593 [+0.421,+0.765] 34/1/2 p=0.0000
