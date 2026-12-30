@@ -1,0 +1,119 @@
+=== UNIFIED STRICTLY-FROZEN VERIFICATION ON 37 SCENES (order[15:], 185 snaps, legacy8=False) ===
+NOTE: Previously-viewed 37 scenes — unified confirmatory verification, NOT a fresh blind test.
+Frozen box/hull vs 4-out max |diff| across all 37 scenes: box=0.000000, hull=0.000000
+Physical layer: microMix, 4 GHz/20 MHz, 2.261 mW/RB, 9 dB NF, err=0.02, SIC res=1e-4 (40 dB).
+
+=== PART A: Multiple-Access Baselines (Graded NoFB-Rel, legacy8=False, fair 2U-NOMA) ===
+policy    | meanIoU  | near15m  | P10   | sentC/P    | effC/P     | effC%  | sm/df   | outC/P 
+OMA-TDMA  |  53.422% |  55.425% | 39.35 |    0/8308  |    0/5831  |   0.0% |   0/0   |   0/32 
+SDMA      |  53.650% |  57.273% | 39.85 |    0/8757  |    0/5701  |   0.0% |   0/0   |   0/184
+NOMA-2U   |  54.101% |  57.697% | 40.28 |    0/8319  |    0/6036  |   0.0% |   0/0   |   0/35 
+Common    |  55.658% |  58.523% | 41.34 | 6461/0     | 9709/0     | 100.0% |   0/0   |  64/0  
+Switch    |  55.976% |  58.836% | 41.82 | 5231/2586  | 8390/1834  |  82.1% |   0/78  |  53/35 
+RSMA      |  56.154% |  59.023% | 41.65 | 4922/3871  | 7630/2642  |  74.3% | 220/226 |  68/115
+
+  Paired 37-scene diffs (RSMA - baseline):
+    RSMA - OMA-TDMA (meanIoU): +2.7315 [+2.1874, +3.2756] W/T/L=37/0/0 sign_p=0.0000 wilc_p=0.0000
+    RSMA - SDMA     (meanIoU): +2.5032 [+1.9367, +3.0698] W/T/L=37/0/0 sign_p=0.0000 wilc_p=0.0000
+    RSMA - NOMA-2U  (meanIoU): +2.0524 [+1.4852, +2.6195] W/T/L=36/0/1 sign_p=0.0000 wilc_p=0.0000
+    RSMA - Common   (meanIoU): +0.4951 [+0.3067, +0.6835] W/T/L=31/0/6 sign_p=0.0000 wilc_p=0.0000
+    RSMA - Common   (near15m): +0.4996 [+0.2786, +0.7206] W/T/L=28/0/9 sign_p=0.0026 wilc_p=0.0000
+    RSMA - Switch   (meanIoU): +0.1774 [+0.0705, +0.2844] W/T/L=25/1/11 sign_p=0.0288 wilc_p=0.0045
+    RSMA - Switch   (near15m): +0.1868 [+0.0771, +0.2965] W/T/L=23/2/12 sign_p=0.0895 wilc_p=0.0036
+
+=== PART B: Semantic Ablations under frozen RSMA (legacy8=False) ===
+variant      | meanIoU  | near15m  | s1    s5    | sent/sn | eff/sn  | box/hull 
+Full-2D-zlib |  51.834% |  56.811% | 48.26 54.46 |    9822 |   11763 |    0/3596
+Box-Only     |  55.036% |  57.158% | 53.42 55.54 |    2955 |    3044 | 5866/0   
+Hull-Only    |  54.531% |  58.227% | 50.05 57.47 |    7859 |    9868 |    0/5205
+Dist-Only    |  55.710% |  58.623% | 52.01 57.86 |    9197 |   12125 | 5124/5696
+NoFB-NoRel   |  56.667% |  58.515% | 53.64 58.22 |    9208 |   11934 | 6230/4716
+NoFB-Rel     |  56.154% |  59.023% | 53.38 57.76 |    8793 |   10272 | 4927/4132
+
+  Paired 37-scene diffs (NoFB-Rel - variant):
+    NoFB-Rel - Full-2D-zlib (meanIoU): +4.3198 [+3.6169, +5.0228] W/T/L=36/0/1 sign_p=0.0000 wilc_p=0.0000
+    NoFB-Rel - Full-2D-zlib (near15m): +2.2116 [+1.3733, +3.0500] W/T/L=33/0/4 sign_p=0.0000 wilc_p=0.0000
+    NoFB-Rel - Box-Only     (meanIoU): +1.1179 [+0.7472, +1.4887] W/T/L=33/0/4 sign_p=0.0000 wilc_p=0.0000
+    NoFB-Rel - Box-Only     (near15m): +1.8643 [+1.2725, +2.4561] W/T/L=33/0/4 sign_p=0.0000 wilc_p=0.0000
+    NoFB-Rel - Hull-Only    (meanIoU): +1.6226 [+1.1815, +2.0638] W/T/L=34/0/3 sign_p=0.0000 wilc_p=0.0000
+    NoFB-Rel - Hull-Only    (near15m): +0.7951 [+0.2900, +1.3002] W/T/L=27/0/10 sign_p=0.0076 wilc_p=0.0011
+    NoFB-Rel - Dist-Only    (meanIoU): +0.4431 [+0.2032, +0.6831] W/T/L=26/0/11 sign_p=0.0201 wilc_p=0.0006
+    NoFB-Rel - Dist-Only    (near15m): +0.3999 [+0.1479, +0.6518] W/T/L=22/0/15 sign_p=0.3240 wilc_p=0.0046
+    NoFB-Rel - NoFB-NoRel   (meanIoU): -0.5139 [-0.6762, -0.3517] W/T/L=3/0/34 sign_p=0.0000 wilc_p=0.0000
+    NoFB-Rel - NoFB-NoRel   (near15m): +0.5075 [+0.3262, +0.6887] W/T/L=32/1/4 sign_p=0.0000 wilc_p=0.0000
+
+=== PART C: Solvers & Level-2 Lexicographic QoS (orig vs lexico_s5, legacy8=False, 6 seeds) ===
+method       arm        U*100  glob%  near%  dual%  priv%  p50/p95ms    DW_s5% SE_s5% DW_car5% SE_car5% absent5% miss(un/lost/pBox/pHull)
+Common       orig       4.7566 55.658 58.523 0.00 0.00 0.39/2.90 95.45 95.73 85.49 86.80 94.59 (94/3/1/4)
+Common       lexico_s5  4.7557 55.652 58.526 0.00 0.00 0.41/2.91 98.88 99.03 97.17 97.47 98.41 (17/3/5/0)
+RSMA         orig       4.9812 56.154 59.023 40.22 25.72 21.48/234.32 97.06 97.32 89.38 90.39 96.82 (61/4/1/0)
+RSMA         lexico_s5  4.9778 56.143 59.014 39.68 25.67 21.73/231.98 99.87 99.91 99.47 99.53 100.00 (0/3/0/0)
+heur95_K5r   orig       4.9500 56.107 58.929 37.62 18.03 1.52/4.17 96.74 97.00 88.50 89.79 97.13 (67/3/2/1)
+heur95_K5r   lexico_s5  4.9490 56.103 58.929 37.95 18.21 1.53/4.24 99.69 99.67 98.94 99.00 100.00 (2/4/0/1)
+bc_K5r       orig       4.9800 56.177 58.997 40.63 23.01 3.13/5.93 96.95 97.22 89.09 90.11 96.55 (373/24/3/10)
+bc_K5r       lexico_s5  4.9791 56.174 58.989 41.06 23.01 3.16/5.90 99.78 99.84 99.35 99.44 99.63 (4/24/0/2)
+pair_v2_K2r  orig       4.9579 56.127 58.961 34.05 16.10 2.21/4.93 96.86 97.10 88.91 89.97 96.76 (382/18/3/19)
+pair_v2_K2r  lexico_s5  4.9563 56.122 58.957 34.00 16.08 2.23/5.01 99.67 99.68 99.03 99.08 99.79 (16/27/0/2)
+pair_v2_K5r  orig       4.9923 56.202 59.015 41.66 22.73 3.15/5.93 96.97 97.26 89.14 90.27 97.03 (362/18/17/10)
+pair_v2_K5r  lexico_s5  4.9914 56.197 59.008 41.98 22.78 3.18/5.93 99.76 99.82 99.17 99.28 99.84 (3/24/1/4)
+
+=== LATENCY BY VEHICLE COUNT (orig, active ms P50/P95) ===
+  Common       2c:0.33/2.42(n=58)  3c:0.34/2.53(n=392)  4c:0.39/2.91(n=246)  5c:0.54/3.52(n=175)
+  RSMA         2c:7.53/9.34(n=53)  3c:17.58/20.62(n=379)  4c:57.15/62.38(n=238)  5c:224.42/248.26(n=175)
+  heur95_K5r   2c:1.16/3.32(n=53)  3c:1.38/3.59(n=377)  4c:1.60/4.19(n=239)  5c:1.76/4.76(n=175)
+  bc_K5r       2c:2.84/5.15(n=314)  3c:2.96/5.33(n=2257)  4c:3.19/6.07(n=1437)  5c:3.42/6.53(n=1050)
+  pair_v2_K2r  2c:2.00/4.28(n=324)  3c:2.08/4.31(n=2269)  4c:2.29/5.10(n=1439)  5c:2.45/5.69(n=1050)
+  pair_v2_K5r  2c:2.85/5.12(n=313)  3c:2.98/5.37(n=2244)  4c:3.24/6.10(n=1426)  5c:3.41/6.65(n=1050)
+
+=== PAIRED 37-SCENE SOLVER COMPARISONS (orig) ===
+  pair_v2_K5r - Common      (U): +0.2357 [+0.1617, +0.3097] W/T/L=35/1/1 sign_p=0.0000 wilc_p=0.0000
+  pair_v2_K5r - heur95_K5r  (U): +0.0423 [+0.0108, +0.0739] W/T/L=26/2/9 sign_p=0.0060 wilc_p=0.0035
+  pair_v2_K5r - RSMA        (U): +0.0111 [-0.0126, +0.0347] W/T/L=21/1/15 sign_p=0.4050 wilc_p=0.2486
+  pair_v2_K5r - bc_K5r      (U): +0.0123 [-0.0001, +0.0248] W/T/L=19/1/17 sign_p=0.8679 wilc_p=0.1126
+  pair_v2_K5r - pair_v2_K2r (U): +0.0344 [+0.0137, +0.0551] W/T/L=26/2/9 sign_p=0.0060 wilc_p=0.0016
+
+=== PAIRED 37-SCENE QOS TESTS (lexico_s5 - orig) ===
+[Common]
+  U      -0.0010 [-0.0050, +0.0031] W/T/L=8/15/14 sign_p=0.2863 wilc_p=0.4852
+  glob%  -0.0065 [-0.0166, +0.0037] W/T/L=7/15/15 sign_p=0.1338 wilc_p=0.2360
+  near%  +0.0027 [-0.0119, +0.0174] W/T/L=9/17/11 sign_p=0.8238 wilc_p=0.7938
+  s5%    +3.3044 [+1.6547, +4.9540] W/T/L=21/16/0 sign_p=0.0000 wilc_p=0.0001
+  car5%  +10.6654 [+5.9545, +15.3763] W/T/L=21/16/0 sign_p=0.0000 wilc_p=0.0001
+[RSMA]
+  U      -0.0034 [-0.0070, +0.0002] W/T/L=6/17/14 sign_p=0.1153 wilc_p=0.1084
+  glob%  -0.0109 [-0.0214, -0.0004] W/T/L=6/17/14 sign_p=0.1153 wilc_p=0.0366
+  near%  -0.0089 [-0.0182, +0.0004] W/T/L=4/19/14 sign_p=0.0309 wilc_p=0.0526
+  s5%    +2.5972 [+1.2356, +3.9589] W/T/L=18/19/0 sign_p=0.0000 wilc_p=0.0002
+  car5%  +9.1335 [+4.9200, +13.3471] W/T/L=18/19/0 sign_p=0.0000 wilc_p=0.0002
+[heur95_K5r]
+  U      -0.0010 [-0.0043, +0.0023] W/T/L=4/17/16 sign_p=0.0118 wilc_p=0.1560
+  glob%  -0.0036 [-0.0099, +0.0027] W/T/L=5/17/15 sign_p=0.0414 wilc_p=0.1169
+  near%  +0.0001 [-0.0111, +0.0113] W/T/L=4/20/13 sign_p=0.0490 wilc_p=0.2659
+  s5%    +2.6671 [+1.3155, +4.0188] W/T/L=19/18/0 sign_p=0.0000 wilc_p=0.0001
+  car5%  +9.2091 [+5.1178, +13.3003] W/T/L=19/18/0 sign_p=0.0000 wilc_p=0.0001
+[bc_K5r]
+  U      -0.0009 [-0.0043, +0.0025] W/T/L=10/17/10 sign_p=1.0000 wilc_p=0.9405
+  glob%  -0.0027 [-0.0124, +0.0070] W/T/L=9/17/11 sign_p=0.8238 wilc_p=0.7369
+  near%  -0.0080 [-0.0168, +0.0009] W/T/L=5/18/14 sign_p=0.0636 wilc_p=0.1165
+  s5%    +2.6205 [+1.2499, +3.9912] W/T/L=20/17/0 sign_p=0.0000 wilc_p=0.0001
+  car5%  +9.3227 [+5.0729, +13.5724] W/T/L=20/17/0 sign_p=0.0000 wilc_p=0.0001
+[pair_v2_K2r]
+  U      -0.0015 [-0.0043, +0.0013] W/T/L=7/17/13 sign_p=0.2632 wilc_p=0.1560
+  glob%  -0.0048 [-0.0124, +0.0028] W/T/L=7/17/13 sign_p=0.2632 wilc_p=0.1354
+  near%  -0.0043 [-0.0124, +0.0037] W/T/L=5/18/14 sign_p=0.0636 wilc_p=0.1842
+  s5%    +2.5788 [+1.2248, +3.9329] W/T/L=20/17/0 sign_p=0.0000 wilc_p=0.0001
+  car5%  +9.1121 [+4.9467, +13.2775] W/T/L=20/17/0 sign_p=0.0000 wilc_p=0.0001
+[pair_v2_K5r]
+  U      -0.0010 [-0.0039, +0.0020] W/T/L=8/17/12 sign_p=0.5034 wilc_p=0.4115
+  glob%  -0.0049 [-0.0131, +0.0034] W/T/L=9/17/11 sign_p=0.8238 wilc_p=0.2471
+  near%  -0.0071 [-0.0152, +0.0009] W/T/L=6/18/13 sign_p=0.1671 wilc_p=0.0990
+  s5%    +2.5597 [+1.1849, +3.9345] W/T/L=18/18/1 sign_p=0.0001 wilc_p=0.0002
+  car5%  +9.0106 [+4.8398, +13.1815] W/T/L=18/18/1 sign_p=0.0001 wilc_p=0.0002
+
+=== PER-SEED SUMMARY: pair_v2_K5r (orig / lexico_s5) ===
+  seed0: orig U=4.9889 dual=42.70% s5=97.06% | lex U=4.9885 dual=42.59% s5=99.82% miss=(0/3/0/1)
+  seed1: orig U=4.9828 dual=41.84% s5=96.83% | lex U=4.9818 dual=41.84% s5=99.69% miss=(3/2/0/2)
+  seed2: orig U=4.9975 dual=41.73% s5=96.97% | lex U=4.9960 dual=42.16% s5=99.82% miss=(0/3/0/1)
+  seed3: orig U=4.9955 dual=40.97% s5=96.97% | lex U=4.9936 dual=42.05% s5=99.73% miss=(0/6/0/0)
+  seed4: orig U=4.9988 dual=41.62% s5=97.10% | lex U=4.9982 dual=41.84% s5=99.78% miss=(0/5/0/0)
+  seed5: orig U=4.9904 dual=41.08% s5=96.92% | lex U=4.9900 dual=41.41% s5=99.73% miss=(0/5/1/0)
