@@ -1,0 +1,317 @@
+[
+  {
+    "method": "Common",
+    "round": 1,
+    "requests": 1434,
+    "need": 1420,
+    "missing": 9,
+    "by_slot": [
+      992,
+      254,
+      77,
+      33,
+      69,
+      9
+    ],
+    "fixed_ms": 1.0,
+    "beta": 0.5569107049375702,
+    "speedup": 1.7956200000000002,
+    "deadline99": 13.978100000000001,
+    "p50_scaled": 0.251445183279313,
+    "first_scaled": 1.096724251233557
+  },
+  {
+    "method": "heur95",
+    "round": 1,
+    "requests": 1434,
+    "need": 1420,
+    "missing": 5,
+    "by_slot": [
+      1043,
+      224,
+      74,
+      29,
+      59,
+      5
+    ],
+    "fixed_ms": 1.0,
+    "beta": 0.34531340644769193,
+    "speedup": 2.89592,
+    "deadline99": 19.479599999999998,
+    "p50_scaled": 0.39769745020580677,
+    "first_scaled": 0.9170142821624907
+  },
+  {
+    "method": "K5r",
+    "round": 1,
+    "requests": 8604,
+    "need": 8518,
+    "missing": 9,
+    "by_slot": [
+      6289,
+      1388,
+      416,
+      148,
+      354,
+      9
+    ],
+    "fixed_ms": 1.0,
+    "beta": 0.2677648596108841,
+    "speedup": 3.73462,
+    "deadline99": 34.5225,
+    "p50_scaled": 0.6117355982670258,
+    "first_scaled": 0.9967680781444965
+  },
+  {
+    "method": "Common",
+    "round": 2,
+    "requests": 1434,
+    "need": 1420,
+    "missing": 9,
+    "by_slot": [
+      992,
+      254,
+      77,
+      33,
+      69,
+      9
+    ],
+    "fixed_ms": 1.0,
+    "beta": 0.8572653236176597,
+    "speedup": 1.1664999999999999,
+    "deadline99": 10.8325,
+    "p50_scaled": 0.39288469781397345,
+    "first_scaled": 1.6449207029575654
+  },
+  {
+    "method": "heur95",
+    "round": 2,
+    "requests": 1434,
+    "need": 1420,
+    "missing": 5,
+    "by_slot": [
+      1043,
+      224,
+      74,
+      29,
+      59,
+      5
+    ],
+    "fixed_ms": 1.0,
+    "beta": 0.5165662806194663,
+    "speedup": 1.93586,
+    "deadline99": 15.4913,
+    "p50_scaled": 0.5809820958127138,
+    "first_scaled": 1.372361637721736
+  },
+  {
+    "method": "K5r",
+    "round": 2,
+    "requests": 8604,
+    "need": 8518,
+    "missing": 9,
+    "by_slot": [
+      6289,
+      1388,
+      416,
+      148,
+      354,
+      9
+    ],
+    "fixed_ms": 1.0,
+    "beta": 0.29442592832495196,
+    "speedup": 3.3964400000000006,
+    "deadline99": 22.3919,
+    "p50_scaled": 0.6661092202423713,
+    "first_scaled": 1.104583034000306
+  },
+  {
+    "method": "Common",
+    "round": 3,
+    "requests": 1434,
+    "need": 1420,
+    "missing": 9,
+    "by_slot": [
+      992,
+      254,
+      77,
+      33,
+      69,
+      9
+    ],
+    "fixed_ms": 1.0,
+    "beta": 0.8534462158194791,
+    "speedup": 1.1717199999999999,
+    "deadline99": 10.8586,
+    "p50_scaled": 0.40120506605673717,
+    "first_scaled": 1.6590140989314854
+  },
+  {
+    "method": "heur95",
+    "round": 3,
+    "requests": 1434,
+    "need": 1420,
+    "missing": 5,
+    "by_slot": [
+      1043,
+      224,
+      74,
+      29,
+      59,
+      5
+    ],
+    "fixed_ms": 1.0,
+    "beta": 0.31642565579217163,
+    "speedup": 3.1603,
+    "deadline99": 25.1221,
+    "p50_scaled": 0.3655982027022751,
+    "first_scaled": 0.854728981425814
+  },
+  {
+    "method": "K5r",
+    "round": 3,
+    "requests": 8604,
+    "need": 8518,
+    "missing": 9,
+    "by_slot": [
+      6289,
+      1388,
+      416,
+      148,
+      354,
+      9
+    ],
+    "fixed_ms": 1.0,
+    "beta": 0.22567193819597856,
+    "speedup": 4.431211111111111,
+    "deadline99": 40.8809,
+    "p50_scaled": 0.5368058393867742,
+    "first_scaled": 0.8784393030247564
+  },
+  {
+    "method": "Common",
+    "round": 4,
+    "requests": 1434,
+    "need": 1420,
+    "missing": 9,
+    "by_slot": [
+      992,
+      254,
+      77,
+      33,
+      69,
+      9
+    ],
+    "fixed_ms": 1.0,
+    "beta": 0.2974341348632464,
+    "speedup": 3.362088888888889,
+    "deadline99": 31.2588,
+    "p50_scaled": 0.1548739540232924,
+    "first_scaled": 0.60524872103322
+  },
+  {
+    "method": "heur95",
+    "round": 4,
+    "requests": 1434,
+    "need": 1420,
+    "missing": 5,
+    "by_slot": [
+      1043,
+      224,
+      74,
+      29,
+      59,
+      5
+    ],
+    "fixed_ms": 1.0,
+    "beta": 0.4909662215239591,
+    "speedup": 2.0368000000000004,
+    "deadline99": 15.184000000000001,
+    "p50_scaled": 0.5778181461115475,
+    "first_scaled": 1.3177533385703062
+  },
+  {
+    "method": "K5r",
+    "round": 4,
+    "requests": 8604,
+    "need": 8518,
+    "missing": 9,
+    "by_slot": [
+      6289,
+      1388,
+      416,
+      148,
+      354,
+      9
+    ],
+    "fixed_ms": 1.0,
+    "beta": 0.2959420427103556,
+    "speedup": 3.37904,
+    "deadline99": 23.4139,
+    "p50_scaled": 0.685727307164165,
+    "first_scaled": 1.1422179080448887
+  },
+  {
+    "method": "Common",
+    "round": 5,
+    "requests": 1434,
+    "need": 1420,
+    "missing": 9,
+    "by_slot": [
+      992,
+      254,
+      77,
+      33,
+      69,
+      9
+    ],
+    "fixed_ms": 1.0,
+    "beta": 0.7926442612555484,
+    "speedup": 1.2616,
+    "deadline99": 11.348199999999999,
+    "p50_scaled": 0.34654407102092577,
+    "first_scaled": 1.5102251109701965
+  },
+  {
+    "method": "heur95",
+    "round": 5,
+    "requests": 1434,
+    "need": 1420,
+    "missing": 5,
+    "by_slot": [
+      1043,
+      224,
+      74,
+      29,
+      59,
+      5
+    ],
+    "fixed_ms": 1.0,
+    "beta": 0.5583410570512892,
+    "speedup": 1.79102,
+    "deadline99": 13.9551,
+    "p50_scaled": 0.6175810432044311,
+    "first_scaled": 1.422653013366685
+  },
+  {
+    "method": "K5r",
+    "round": 5,
+    "requests": 8604,
+    "need": 8518,
+    "missing": 9,
+    "by_slot": [
+      6289,
+      1388,
+      416,
+      148,
+      354,
+      9
+    ],
+    "fixed_ms": 1.0,
+    "beta": 0.28548589699668836,
+    "speedup": 3.5028,
+    "deadline99": 27.5798,
+    "p50_scaled": 0.6387461459403906,
+    "first_scaled": 1.058367591640973
+  }
+]
