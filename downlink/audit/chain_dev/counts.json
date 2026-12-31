@@ -1,0 +1,20 @@
+{
+  "source_records": 2138,
+  "slots": 210,
+  "max_bit_error": 9.799805411603302e-11,
+  "active": 208,
+  "common_subset": 31,
+  "non_target_pairs": 1419,
+  "wire_chunks": 1620,
+  "box": 1476,
+  "joined": 222,
+  "mixed_record": 59,
+  "partial": 283,
+  "car_masks": 700,
+  "hull": 898,
+  "fail_private": 71,
+  "blind_slots": 210,
+  "fail_common": 87,
+  "sic_block": 5,
+  "multi_offset": 1
+}
