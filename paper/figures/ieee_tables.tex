@@ -1,0 +1,220 @@
+% IEEEtran double-column tables. Only standard LaTeX commands are used.
+
+\begin{table*}[!t]
+\caption{Semantic representation with numerical RSMA scheduling on 37 scenes}
+\label{tab:rsma-semantic}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\hline
+Policy & Global (\%) & Near (\%) & Slot 1 global (\%) & Slot 5 global (\%) & TX (kbit/snapshot) \\
+\hline
+Full-2D-zlib & 51.834 & 56.811 & 48.258 & 54.463 & 9.822 \\
+Box-Only & 55.036 & 57.158 & 53.420 & 55.541 & 2.955 \\
+Hull-Only & 54.531 & 58.227 & 50.047 & 57.466 & 7.859 \\
+Dist-Only & 55.710 & 58.623 & 52.010 & 57.858 & 9.197 \\
+NoFB-NoRel & 56.667 & 58.515 & 53.642 & 58.217 & 9.208 \\
+NoFB-Rel & 56.154 & 59.023 & 53.375 & 57.758 & 8.793 \\
+\hline
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[!t]
+\caption{Multiple access with NoFB-Rel on 37 scenes. Data volumes are per snapshot}
+\label{tab:rsma-access}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\hline
+Access & Global (\%) & Near (\%) & Slot 1 global (\%) & TX (kbit) & Delivered (kbit) \\
+\hline
+OMA-TDMA & 53.422 & 55.425 & 48.271 & 8.308 & 5.831 \\
+SDMA & 53.650 & 57.273 & 49.608 & 8.757 & 5.701 \\
+NOMA-2U & 54.101 & 57.697 & 50.116 & 8.319 & 6.036 \\
+Common & 55.658 & 58.523 & 52.787 & 6.461 & 9.709 \\
+Switch & 55.976 & 58.836 & 53.045 & 7.816 & 10.224 \\
+RSMA & 56.154 & 59.023 & 53.375 & 8.793 & 10.272 \\
+\hline
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[!t]
+\caption{Independently trained joint ablations on 37 scenes. Dual counts cover 5550 slots per arm}
+\label{tab:rsma-joint}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\hline
+System & $100J$ & Global (\%) & Near (\%) & Delivery (\%) & Dual TX/RX & P50/P95 (ms) \\
+\hline
+Full system & 4.9923 & 56.202 & 59.015 & 96.97 & 2312 / 2257 & 2.00 / 3.83 \\
+Switch & 4.8791 & 55.953 & 58.765 & 96.43 & 0 / 0 & 1.75 / 3.53 \\
+SDMA & 4.1489 & 53.593 & 57.205 & 92.11 & 0 / 0 & 1.69 / 3.37 \\
+Full-2D-zlib & 3.5584 & 51.686 & 56.626 & 78.04 & 1529 / 1470 & 1.83 / 5.00 \\
+\hline
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[!t]
+\caption{Paired solver comparisons over 37 scenes. Differences are K5r minus the listed solver}
+\label{tab:rsma-solvers}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\hline
+Solver & $100J$ & P50/P95 (ms) & $\Delta(100J)$ & 95\% CI & Wins/ties/losses \\
+\hline
+Common & 4.7566 & 0.39 / 2.90 & $+0.2357$ & $[+0.1617, +0.3097]$ & 35/1/1 \\
+Math & 4.9812 & 21.48 / 234.32 & $+0.0111$ & $[-0.0126, +0.0347]$ & 21/1/15 \\
+Heur95 & 4.9500 & 1.52 / 4.17 & $+0.0423$ & $[+0.0108, +0.0739]$ & 26/2/9 \\
+BC & 4.9800 & 3.13 / 5.93 & $+0.0123$ & $[-0.0001, +0.0248]$ & 19/1/17 \\
+K2r & 4.9579 & 2.21 / 4.93 & $+0.0344$ & $[+0.0137, +0.0551]$ & 26/2/9 \\
+K5r & 4.9923 & 3.15 / 5.93 & --- & --- & --- \\
+\hline
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[!t]
+\caption{Active-slot decision latency by vehicle count on 37 scenes. Entries are P50/P95 in ms}
+\label{tab:rsma-latency}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\hline
+Solver & 2 vehicles & 3 vehicles & 4 vehicles & 5 vehicles \\
+\hline
+Common & 0.33 / 2.42 & 0.34 / 2.53 & 0.39 / 2.91 & 0.54 / 3.52 \\
+Math & 7.53 / 9.34 & 17.58 / 20.62 & 57.15 / 62.38 & 224.42 / 248.26 \\
+Heur95 & 1.16 / 3.32 & 1.38 / 3.59 & 1.60 / 4.19 & 1.76 / 4.76 \\
+BC & 2.84 / 5.15 & 2.96 / 5.33 & 3.19 / 6.07 & 3.42 / 6.53 \\
+K2r & 2.00 / 4.28 & 2.08 / 4.31 & 2.29 / 5.10 & 2.45 / 5.69 \\
+K5r & 2.85 / 5.12 & 2.98 / 5.37 & 3.24 / 6.10 & 3.41 / 6.65 \\
+\hline
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[!t]
+\caption{Pooled critical delivery and all-demands-met rates with final-slot priority on 37 scenes. Rates in percent}
+\label{tab:rsma-qos}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\hline
+Solver & Delivery, base & Delivery, priority & All, base & All, priority & Misses/requests, priority \\
+\hline
+Common & 95.45 & 98.88 & 85.49 & 97.17 & 25 / 2242 \\
+Math & 97.06 & 99.87 & 89.38 & 99.47 & 3 / 2242 \\
+Heur95 & 96.74 & 99.69 & 88.50 & 98.94 & 7 / 2242 \\
+BC & 96.95 & 99.78 & 89.09 & 99.35 & 30 / 13452 \\
+K2r & 96.86 & 99.67 & 88.91 & 99.03 & 45 / 13452 \\
+K5r & 96.97 & 99.76 & 89.14 & 99.17 & 32 / 13452 \\
+\hline
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[!t]
+\caption{Five-slot short-packet evaluation on 21 development scenes. Common and private columns give decoding-check pass rates}
+\label{tab:rsma-fbl}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\hline
+Solver & Regime & $100J$ & Common (\%) & Private (\%) & Delivery (\%) & Delivered/total \\
+\hline
+Common & SS & 4.7986 & 96.63 & --- & 99.72 & 1430 / 1434 \\
+Common & SF & 3.8953 & 75.10 & --- & 89.26 & 1280 / 1434 \\
+Common & FF & 4.7562 & 96.96 & --- & 99.37 & 1425 / 1434 \\
+Heur95 & SS & 4.9247 & 96.66 & 90.20 & 100.00 & 1434 / 1434 \\
+Heur95 & SF & 3.7694 & 66.81 & 38.11 & 85.70 & 1229 / 1434 \\
+Heur95 & FF & 4.8648 & 97.09 & 89.30 & 99.65 & 1429 / 1434 \\
+K5r & SS & 4.9608 & 96.50 & 90.35 & 99.97 & 8601 / 8604 \\
+K5r & SF & 3.7295 & 65.85 & 32.87 & 87.60 & 7537 / 8604 \\
+K5r & FF & 4.9062 & 96.95 & 90.32 & 99.90 & 8595 / 8604 \\
+\hline
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[!t]
+\caption{Serial CPU and air latency with FBL planning and checks on 21 development scenes. Delivery and deadline utility}
+\label{tab:rsma-deadlines}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\hline
+$D$ (ms) & Common (\%) & Heur95 (\%) & K5r (\%) & Common $100J_D$ & Heur95 $100J_D$ & K5r $100J_D$ \\
+\hline
+5 & 76.57 & 64.25 & 43.84 & 4.3232 & 3.5663 & 2.7047 \\
+10 & 98.44 & 93.28 & 85.86 & 5.3310 & 5.1902 & 4.6912 \\
+20 & 99.37 & 99.65 & 99.39 & 5.3593 & 5.4837 & 5.4933 \\
+50 & 99.37 & 99.65 & 99.90 & 5.3593 & 5.4837 & 5.5039 \\
+\hline
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[!t]
+\caption{Shannon planning on 21 development scenes. Delivery in percent and the range over three timed runs}
+\label{tab:rsma-budget}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\hline
+Solver & 5 ms & 10 ms & 20 ms & 50 ms & 10-ms range & $100\bar U_D$ at 10 ms \\
+\hline
+Common & 64.44 & 97.44 & 99.72 & 99.72 & 95.40--98.61 & 3.0161 \\
+Heur95 & 55.42 & 88.87 & 99.60 & 100.00 & 83.89--91.84 & 2.6115 \\
+Math & 0.00 & 1.32 & 28.61 & 50.30 & 0.00--2.02 & 0.0044 \\
+BC & 34.96 & 79.30 & 97.91 & 99.93 & 70.30--83.95 & 1.8905 \\
+K2r & 39.18 & 81.14 & 98.49 & 99.92 & 73.20--85.76 & 1.9526 \\
+K5r & 36.11 & 79.99 & 97.78 & 99.97 & 71.98--84.76 & 1.9075 \\
+\hline
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[!t]
+\caption{PPO training statistics over consecutive four-batch windows, pooled across six seeds}
+\label{tab:rsma-training}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\hline
+Batches & Sampled $100J$ & Greedy $100J$ & Difference & C (\%) & P (\%) & M (\%) \\
+\hline
+1--4 & 4.4311 & 4.5292 & $-0.0980$ & 39.50 & 11.98 & 48.52 \\
+5--8 & 4.2149 & 4.2786 & $-0.0637$ & 39.84 & 11.90 & 48.27 \\
+9--12 & 4.6008 & 4.6733 & $-0.0725$ & 45.68 & 11.83 & 42.49 \\
+13--16 & 4.6263 & 4.7087 & $-0.0824$ & 46.65 & 12.88 & 40.47 \\
+17--20 & 4.4489 & 4.5143 & $-0.0654$ & 46.21 & 12.44 & 41.34 \\
+21--24 & 4.3941 & 4.4639 & $-0.0699$ & 47.14 & 13.97 & 38.89 \\
+\hline
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[!t]
+\caption{Realized dual-stream operation and shares of completed payload on 37 scenes}
+\label{tab:rsma-streams}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\hline
+Solver & Slots & Dual TX/RX & TX (\%) & RX (\%) & Common (\%) & Private (\%) \\
+\hline
+Common & 925 & 0 / 0 & 0.00 & 0.00 & 100.00 & 0.00 \\
+Math & 925 & 372 / 366 & 40.22 & 39.57 & 74.28 & 25.72 \\
+Heur95 & 925 & 348 / 340 & 37.62 & 36.76 & 81.97 & 18.03 \\
+BC & 5550 & 2255 / 2198 & 40.63 & 39.60 & 76.99 & 23.01 \\
+K2r & 5550 & 1890 / 1850 & 34.05 & 33.33 & 83.90 & 16.10 \\
+K5r & 5550 & 2312 / 2257 & 41.66 & 40.67 & 77.27 & 22.73 \\
+\hline
+\end{tabular*}
+\end{table*}

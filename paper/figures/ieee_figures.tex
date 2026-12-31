@@ -1,0 +1,78 @@
+% Include graphicx. Put en/ next to the main .tex file. Choose the figures you need.
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{en/fig01_semantic.pdf}
+  \caption{Semantic representation under the same numerical RSMA solver. (a) Global IoU by slot. (b) Five-slot mean IoU differences, NoFB-Rel minus each baseline. Bars indicate paired 95\% confidence intervals across 37 scenes.}
+  \label{fig:rsma-semantic}
+\end{figure*}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{en/fig02_access.pdf}
+  \caption{Multiple access with NoFB-Rel. (a) Transmitted bits and completed payload summed over receivers. (b) IoU differences, RSMA minus each baseline, with paired 95\% confidence intervals across 37 scenes.}
+  \label{fig:rsma-access}
+\end{figure*}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{en/fig03_joint.pdf}
+  \caption{Joint ablation with independently trained policies. (a) Differences in $100J$ between the full system and Switch, averaged over six seeds and sorted by scene. The dashed line marks the mean. (b) Paired scene means for each seed.}
+  \label{fig:rsma-joint}
+\end{figure*}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{en/fig04_solvers.pdf}
+  \caption{Solver comparison with original packing. (a) Five-slot mean utility versus median active-slot decision latency on a logarithmic axis. (b) Utility differences, K5r minus each baseline, with paired 95\% confidence intervals across 37 scenes.}
+  \label{fig:rsma-solvers}
+\end{figure*}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{en/fig05_latency.pdf}
+  \caption{Single-thread CPU time in the held-out solver benchmark. (a) Median decision latency versus number of vehicles. (b) Empirical CDF over active slots. Markers indicate approximate medians. BC is tabulated separately for clarity.}
+  \label{fig:rsma-latency}
+\end{figure*}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{en/fig06_qos.pdf}
+  \caption{Final-slot priority for critical records over five air slots. (a) Request-weighted delivery. (b) Fraction of requesting vehicles receiving all critical records. Labels show pooled changes in percentage points.}
+  \label{fig:rsma-qos}
+\end{figure*}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{en/fig07_fbl.pdf}
+  \caption{Finite-blocklength (FBL) evaluation of K5r on 21 development scenes. (a) Common and private decoding-check pass rates and critical delivery. (b) Slot utility. SS uses Shannon planning and checks, SF uses Shannon planning and FBL checks, and FF uses FBL throughout.}
+  \label{fig:rsma-fbl}
+\end{figure*}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{en/fig08_deadlines.pdf}
+  \caption{FBL planning and checks on 21 development scenes. (a) Critical-request deadline violations on a logarithmic axis. (b) Utility at the deadline. Empirical steps pool three timed runs with serial CPU and air costs. Markers denote 5, 10, and 20 ms.}
+  \label{fig:rsma-deadlines}
+\end{figure*}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{en/fig09_budget.pdf}
+  \caption{Shannon-based timing sensitivity on 21 development scenes. (a) Critical delivery. (b) Time-averaged utility over the deadline window. Lines connect four measured budgets on a logarithmic axis. BC is included in the accompanying table.}
+  \label{fig:rsma-budget}
+\end{figure*}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{en/fig10_training.pdf}
+  \caption{PPO fine-tuning after behavior cloning on seven training scenes. (a) Unsmoothed sampled and greedy-reference utility before each update, averaged across six seeds. (b) Sampled mode frequencies pooled over seeds. C, P, and M denote common, private, and mixed modes.}
+  \label{fig:rsma-training}
+\end{figure*}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{en/fig11_streams.pdf}
+  \caption{Realized stream use over 37 algorithm holdout scenes with original packing. (a) Fractions of all slots with nonzero transmitted or received bits on both streams. (b) Composition of completed payload. Labels indicate the private share in percent.}
+  \label{fig:rsma-streams}
+\end{figure*}
