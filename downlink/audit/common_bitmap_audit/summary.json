@@ -1,0 +1,72 @@
+{
+  "counts": {
+    "slots": 210,
+    "active_slots": 208,
+    "common_active_slots": 186,
+    "common_chunks": 1159,
+    "common_user_decodes": 575,
+    "extra_pairs_non_user_rx": 92,
+    "extra_ignored_not_in_scene": 994,
+    "extra_pairs_user_non_target": 1381,
+    "extra_dedup_already_have": 145,
+    "user_fail_base": 16,
+    "user_fail_5": 75,
+    "user_fail_8": 114,
+    "user_new_fail_5": 59,
+    "priv_new_sic_block_5": 4,
+    "user_new_fail_8": 98,
+    "priv_new_sic_block_8": 9,
+    "slots_new_fail_5": 52,
+    "slots_new_fail_8": 74,
+    "slots_new_sic_block_5": 3,
+    "slots_new_sic_block_8": 7,
+    "extra_unaligned_partial": 35,
+    "extra_completed_upgrade": 258,
+    "slots_A_better_glob": 51,
+    "slots_A_better_near": 3
+  },
+  "scheme_A": {
+    "glob_base_pct": 54.78951492432699,
+    "glob_A_pct": 54.83724626744098,
+    "delta_glob_pp": 0.04773134311399694,
+    "near_base_pct": 56.95073533901859,
+    "near_A_pct": 56.95098576019465,
+    "delta_near_pp": 0.00025042117606605395,
+    "episodes_gain_glob": 12,
+    "episodes_gain_near": 1,
+    "episodes_gain_any": 13,
+    "total_episodes": 42
+  },
+  "scheme_B": {
+    "common_active_slots": 186,
+    "common_chunks": 1159,
+    "avg_orig_common_bits": 1472.6021505376343,
+    "avg_added_bits_5": 31.155913978494624,
+    "avg_added_bits_8": 49.8494623655914,
+    "added_ratio_5_pct": 2.291164250289445,
+    "added_ratio_8_pct": 3.6658628004631115,
+    "margin_base_p5_p50_min": [
+      14.945359517545057,
+      167.4589449459059,
+      -109.0378101345375
+    ],
+    "margin_5_p5_p50_min": [
+      -28.272653963755147,
+      135.35537418924014,
+      -164.0378101345375
+    ],
+    "margin_8_p5_p50_min": [
+      -64.93629632094735,
+      116.96117666666669,
+      -197.0378101345375
+    ],
+    "slots_new_fail_5": 52,
+    "slots_new_fail_8": 74,
+    "user_new_fail_5": 59,
+    "user_new_fail_8": 98,
+    "slots_new_sic_block_5": 3,
+    "slots_new_sic_block_8": 7,
+    "priv_new_sic_block_5": 4,
+    "priv_new_sic_block_8": 9
+  }
+}
