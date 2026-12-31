@@ -73,8 +73,8 @@ add("access",hold,"多址接入与组播复用",
 joint_names={"full_nofb":"完整方案","switch":"Switch","sdma":"SDMA","full_lvl4":"Full-2D-zlib"}
 add("joint",hold,"独立训练的联合消融",
     "完整方案在 28 个场景优于 Switch，2 个持平，7 个落后。六个种子的平均差值均为正。",
-    "完整方案与 Switch 的驾驶效用。（a）按六种子均值差升序排列的场景，虚线为总体均差。（b）相同种子下两组的场景均值，连线数字为完整方案减 Switch。",
-    "Joint ablation with independently trained policies. (a) Differences in $100J$ between the full system and Switch, averaged over six seeds and sorted by scene. The dashed line marks the mean. (b) Paired scene means for each seed.",
+    "完整方案与 Switch 的驾驶效用。（a）按六种子均值差升序排列的场景，虚线为总体均差。（b）各种子下完整方案减 Switch 的平均效用差。",
+    "Joint ablation with independently trained policies. (a) Differences in $100J$ between the full system and Switch, averaged over six seeds and sorted by scene. The dashed line marks the mean. (b) Mean paired differences for each seed.",
     "相同训练预算和初筛候选上限下的四组独立策略",
     ["学习方案","100J","全环 (%)","近场 (%)","交付 (%)","双发 / 双收","P50 / P95 (ms)"],
     [[joint_names[r["method"]],n(r,"100J",4),*cols(r,"global_pct near_pct",3),n(r,"delivery_pct"),
@@ -93,8 +93,8 @@ def fmtci(m):
 
 add("solvers",hold,"驾驶效用与在线决策耗时",
     "K5r 的平均效用高于强启发式。与数学搜索、纯 BC 的差值区间均包含零。",
-    "常规装包下的求解器对比。（a）活跃槽中位耗时与五槽平均驾驶效用，横轴为对数刻度。（b）K5r 减各基线的效用差及按场景配对的 95% 置信区间。",
-    "Solver comparison with original packing. (a) Five-slot mean utility versus median active-slot decision latency on a logarithmic axis. (b) Utility differences, K5r minus each baseline, with paired 95\\% confidence intervals across 37 scenes.",
+    "常规装包下的求解器对比。（a）各求解器的活跃槽中位决策耗时。（b）K5r 减各基线的效用差及按场景配对的 95% 置信区间。",
+    "Solver comparison with original packing. (a) Median active-slot decision latency. (b) Utility differences, K5r minus each baseline, with paired 95\\% confidence intervals across 37 scenes.",
     "K5r 相对各基线的场景配对差值与胜平负",
     ["求解器","100J","P50 / P95 (ms)","效用差","95% 置信区间","胜/平/负"],
     [[name(r["method"]),n(r,"100J",4),ms(r),*fmtci(r["method"])] for r in orig],
@@ -120,8 +120,8 @@ def qrow(m):
 
 add("qos",hold,"末槽保护与关键语义交付",
     "K5r 的五槽关键需求交付率由 96.97% 升至 99.76%，逐车全收率由 89.14% 升至 99.17%。",
-    "末槽优先完成关键记录的效果。（a）按需求汇总的交付率。（b）有需求车辆的全部收齐率。连线数字为保护后减保护前的百分点差。此处仅计五个空口时隙。",
-    "Final-slot priority for critical records over five air slots. (a) Request-weighted delivery. (b) Fraction of requesting vehicles receiving all critical records. Labels show pooled changes in percentage points.",
+    "末槽优先完成关键记录的效果。（a）关键需求漏交率。（b）有需求车辆中未全部收齐的比例。两项均越低越好。此处仅计五个空口时隙。",
+    "Final-slot priority for critical records over five air slots. (a) Unmet request rate. (b) Fraction of requesting vehicles with incomplete delivery. Lower is better.",
     "常规装包与末槽保护的汇总比例（%）",
     ["求解器","交付·原","交付·保护","全收·原","全收·保护","保护后漏交 / 需求"],
     [qrow(m) for m in methods],
@@ -288,12 +288,15 @@ def book():
     base.save()
     writer=PdfWriter()
     writer.add_metadata({"/Title":title,"/Subject":"实验图表与配对比较","/Author":"RSMA-V2X"})
+    for i,page in enumerate(PdfReader(str(D/"model.pdf")).pages):
+        writer.add_page(page)
+        writer.add_outline_item(["M1 感知与目标","M2 无线与交付","M3 求解与评价"][i],i)
     for p,page in zip(P,PdfReader(buf).pages,strict=True):
         fig=PdfReader(str(D/"cn"/(p["stem"]+".pdf"))).pages[0]
         assert abs(float(fig.mediabox.width)-width)<.1
         page.merge_translated_page(fig,x,502)
         writer.add_page(page)
-        writer.add_outline_item(f"{p['idx']:02}  "+p["heading"],p["idx"]-1)
+        writer.add_outline_item(f"{p['idx']:02}  "+p["heading"],p["idx"]+2)
     with TARGET.open("wb") as out:
         writer.write(out)
 
@@ -347,6 +350,8 @@ def documents():
     text=[f"""# {title}
 
 [打开中文图表册](../../output/pdf/RSMA_V2X_Figures_CN.pdf) · [论文建模与实验记录](../../THESIS_MODEL_RESULTS_CN.md) · [配对差值及区间](data/paired37.csv) · [原始数据版本与校验值](data/sources.csv)
+
+[系统建模与公式 M1–M3](model.pdf) 与图表册前三页均由项目建模总记录生成。
 
 ## 论文用图顺序
 

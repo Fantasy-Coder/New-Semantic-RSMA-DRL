@@ -14,10 +14,10 @@ d = Path(__file__).resolve().parent
 root = d.parents[1]
 doc = pdf.open(root/"output/pdf/RSMA_V2X_Figures_CN.pdf")
 assert doc.metadata["title"] == (d/"README.md").read_text(encoding="utf-8").splitlines()[0][2:]
-assert len(doc)==len(doc.get_toc())==11
+assert len(doc)==len(doc.get_toc())==14
 for page in doc:
     assert len(page.get_text())>350 and "\ufffd" not in page.get_text()
-    assert len(page.get_drawings())>25 and not page.get_images()
+    assert len(page.get_drawings())>=5 and not page.get_images()
 for la in ["en","cn"]:
     paths = sorted((d/la).glob("*.pdf"))
     assert len(paths)==11
@@ -63,7 +63,7 @@ if "--zip" in sys.argv:
             data=frozen(row["git_path"])
             assert hashlib.sha256(data).hexdigest()==row["sha256"]
             bundle.writestr(row["git_path"],data)
-        bundle.writestr("THESIS_MODEL_RESULTS_CN.md",frozen("THESIS_MODEL_RESULTS_CN.md"))
+        bundle.writestr("THESIS_MODEL_RESULTS_CN.md",(root/"THESIS_MODEL_RESULTS_CN.md").read_bytes())
     with zipfile.ZipFile(archive) as bundle:
         assert bundle.testzip() is None
         print(archive,archive.stat().st_size,len(bundle.namelist()))

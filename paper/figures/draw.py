@@ -84,15 +84,17 @@ def forest(ax,labs,vals,xlim,xt):
     for i,v in enumerate(vals):
         for j,d in enumerate(v):
             mean,lo,hi=d[:3]
-            ax.errorbar(mean,i+(.28*(j-.5) if len(v)>1 else 0),xerr=[[mean-lo],[hi-mean]],
-                        capsize=2.2,elinewidth=1,**style(j,False))
+            pos=i+(.36*(j-.5) if len(v)>1 else 0)
+            ax.barh(pos,mean,.31 if len(v)>1 else .52,color=blue if not j else 'white',
+                    edgecolor=pal[j],hatch=None if not j else '///',lw=.75)
+            ax.errorbar(mean,pos,xerr=[[mean-lo],[hi-mean]],fmt='none',ecolor='black',capsize=2.3,elinewidth=.9)
     ax.set(xlim=xlim,xticks=xt)
 
 
 def diff(ax,ms,ref,labs,lims,xt):
     forest(ax,labs,[[ci(a-b) for a,b in zip(panels[ref]["scene"],panels[m]["scene"])] for m in ms],lims,xt)
     ax.set_xlabel(L("IoU 差值（百分点）","IoU difference (pp)"))
-    legend(ax,[key(0,L("全环","Global"),False),key(1,L("近场","Near field"),False)],2,handlelength=1)
+    legend(ax,[Patch(fc=blue,label=L('全环','Global')),Patch(fc='white',ec=red,hatch='///',label=L('近场','Near field'))],handlelength=1.3)
 
 
 def semantic():
@@ -135,39 +137,24 @@ def joint37():
     legend(a,[Patch(facecolor=blue,label=L("增益","Gain")),Patch(facecolor="white",edgecolor=red,
            hatch="///",label=L("损失","Loss"))],handlelength=1.45)
     rowaxis(b,[str(i) for i in range(6)])
-    for y,(x,z) in enumerate(zip(arms["switch"]["by_seed"],arms["full_nofb"]["by_seed"])):
-        p,q=x["u100"],z["u100"]
-        b.plot([p,q],[y,y],lw=1,color="#868686")
-        b.plot(p,y,**style(1,False))
-        b.plot(q,y,**style(0,False))
-        b.text((q+p)/2,y-.08,f"+{q-p:.3f}",ha="center",va="bottom",size=8.5,
-               bbox=dict(fc="white",ec="none",pad=.3))
-    b.set(xlim=(4.865,5.007),xticks=[4.88,4.92,4.96,5],ylabel=L("种子","Seed"),xlabel=L("驾驶效用 100J","Driving utility, 100J"))
-    legend(b,[key(1,"Switch",False),key(0,L("完整方案","Full system"),False)],handlelength=1)
+    vals=[q["u100"]-p["u100"] for p,q in zip(arms["switch"]["by_seed"],arms["full_nofb"]["by_seed"])]
+    b.barh(range(6),vals,.58,color=blue)
+    for j,v in enumerate(vals): b.text(v+.003,j,f"{v:.3f}",va='center',size=9)
+    b.set(xlim=(0,.165),xticks=[0,.04,.08,.12,.16],ylabel=L("种子","Seed"),xlabel=L("驾驶效用差 Δ(100J)","Utility difference, Δ(100J)"))
     return f
 
 
 def solvers():
     f,a,b=pair(.092,.464,.609,.978,top=.853)
-    p={common:(.51,4.793),math:(15,4.931),heur:(.7,4.933),bc:(1.14,4.999),
-       k2:(2.52,4.883),k5:(6.8,5.023)}
-    for m,i in zip(methods,[3,2,1,4,3,0]):
-        r=sol[m]["orig"]
-        xy=(r["p50"],r["U"])
-        opts=style(i,False)
-        if m==bc: opts.update(ms=4.0)
-        if m==k5: opts.update(ms=4.0)
-        a.plot(*xy,**opts)
-        a.annotate(names[m],xy,xytext=p[m],size=9.2,ha="center",va="center",
-                   arrowprops=dict(arrowstyle="-",lw=.65,color=black,shrinkB=2.6))
-    a.set_xscale("log")
-    a.set(xlim=(.29,31),ylim=(4.727,5.052),xticks=[.3,1,3,10,30],yticks=[4.75,4.8,4.85,4.9,4.95,5],
-          xlabel=L("决策时延 P50 (ms)","Median decision latency (ms)"),ylabel=L("驾驶效用 100J","Driving utility, 100J"))
-    a.xaxis.set_major_formatter(FuncFormatter(lambda x,pos:f"{x:g}"))
+    ms=[common,heur,k2,bc,math,k5]
+    rowaxis(a,[names[m] for m in ms])
+    vals=[sol[m]["orig"]["p50"] for m in ms]
+    a.barh(range(6),vals,.54,color=[blue if m==k5 else '#bccbd5' for m in ms],edgecolor=black,lw=.6)
+    for j,v in enumerate(vals): a.text(v+.4,j,f"{v:.2f}",va='center',size=9)
+    a.set(xlim=(0,28),xticks=[0,5,10,15,20,25],xlabel=L("决策时延 P50 (ms)","Median decision latency (ms)"))
     ms=[common,heur,k2,bc,math]
     forest(b,[names[m] for m in ms],[[ci(u[k5]-u[m])] for m in ms],(-.03,.33),[0,.1,.2,.3])
     b.set_xlabel(L("相对各基线的效用差 Δ(100J)","Utility difference, Δ(100J)"))
-    b.text(.978,.065,L("K5r 减基线","K5r minus baseline"),ha="right",transform=b.transAxes,size=9)
     return f
 
 
@@ -203,21 +190,13 @@ def latency():
 
 def qos():
     f,a,b=pair(.098,.477,.592,.975,top=.846)
-    centerlegend(f,[key(1,L("常规装包","Original packing"),False),key(0,L("末槽保护","Final-slot protection"),False)],2)
-    ms=[common,math,heur,bc,k2,k5]
-    for ax,metric,lims,ticks,title in [(a,"by_slot",(95.05,100.15),range(96,101),L("关键需求交付率 (%)","Critical delivery (%)")),
-                                (b,"car_all",(84,100.5),[85,90,95,100],L("逐车全收率 (%)","All demands met per vehicle (%)"))]:
-        rowaxis(ax,[names[m] for m in ms])
-        for y,m in enumerate(ms):
-            x,z=[sol[m][arm][metric] for arm in ("orig","lexico_s5")]
-            if metric=="by_slot":
-                x,z=x[-1],z[-1]
-            ax.plot([x,z],[y,y],lw=.85,color="#707070")
-            ax.plot(x,y,**style(1,False))
-            ax.plot(z,y,**style(0,False))
-            ax.text((x+z)*.5,y,f"+{z-x:.2f}",ha="center",va="center",size=8.6,
-                    bbox=dict(fc="white",ec="none",pad=1.4))
-        ax.set(xlim=lims,xticks=list(ticks),xlabel=title)
+    centerlegend(f,[Patch(facecolor='white',edgecolor=black,hatch='///',label=L('常规装包','Original packing')),Patch(facecolor=blue,label=L('末槽保护','Final-slot protection'))],2)
+    for ax,k,label in [(a,'by_slot',L('关键需求漏交率 (%)','Unmet critical requests (%)')),(b,'car_all',L('逐车未全收率 (%)','Vehicles with unmet requests (%)'))]:
+        rowaxis(ax,[names[m] for m in methods])
+        for j,arm in enumerate(['orig','lexico_s5']):
+            v=[sol[m][arm][k] for m in methods]
+            ax.barh(np.arange(6)+.18*(2*j-1),[100-(r[-1] if k=='by_slot' else r) for r in v],.31,fc=blue if j else 'white',ec=blue if j else black,hatch=None if j else '///',lw=.7)
+        ax.set_xlabel(label)
     return f
 
 
@@ -225,15 +204,15 @@ def fbl():
     f,a,b=pair(.083,.465,.578,.978,top=.834)
     regimes=["SS","SF","FF"]
     inds=[3,1,0]
-    centerlegend(f,[key(i,l) for i,l in zip(inds,regimes)],3)
+    centerlegend(f,[Patch(fc=blue if j==2 else 'white',ec=pal[i],hatch=['///','xx',None][j],label=l) for j,(i,l) in enumerate(zip(inds,regimes))],3)
     # Use markers only on categorical x-axis, not a continuous trend.
     for j,(arm,i) in enumerate(zip(regimes,inds)):
         r=rt["K5r/"+arm]
         nc,tc,np_,tp=r["checks"]
         ys=[100*nc/tc,100*np_/tp,r["air"]["crit_deliv_pct"]]
-        a.plot(np.arange(3)+.185*(j-1),ys,**style(i,False))
+        a.bar(np.arange(3)+.265*(j-1),ys,.24,fc=blue if j==2 else 'white',ec=pal[i],lw=.8,hatch=['///','xx',None][j])
         b.plot(S,slots["K5r",arm],**style(i))
-    a.set(ylim=(24,106),yticks=[30,40,50,60,70,80,90,100],xlim=(-.5,2.5),
+    a.set(ylim=(0,106),yticks=range(0,101,20),xlim=(-.5,2.5),
           ylabel=L("成功率 (%)","Success rate (%)"))
     a.set_xticks(range(3),[L("公共解码","Common"),L("私有解码","Private"),L("关键交付","Delivery")])
     a.tick_params(axis="x",length=0,pad=6)
@@ -345,3 +324,42 @@ if __name__=="__main__":
                     path.write_text("".join(s.rstrip()+"\n" for s in lines_svg),encoding="utf-8",newline="\n")
             plt.close(f)
             print(lang,idx,flush=True)
+
+
+    # Vector model pages use the same Markdown as the thesis record.
+    from matplotlib.backends.backend_pdf import PdfPages
+    import re
+    src=(OUT.parents[1]/"THESIS_MODEL_RESULTS_CN.md").read_text("utf8").split("## 1　版本")[0]
+    parts=src.split("### M")[1:]
+    assert len(parts)==3
+    with PdfPages(OUT/"model.pdf") as pdf:
+        for part in parts:
+            heading,*blocks=part.strip().split("#### ")
+            f=plt.figure(figsize=(595/72,842/72))
+            def txt(x,y,t,pt=10.7,c='#182d40',ha='left'):
+                return f.text(x/595,y/842,t,fontsize=pt,color=c,ha=ha)
+            txt(40,803,"面向 RSMA-V2X 网络的语义通信策略研究",10)
+            txt(555,803,"数学建模    /    M"+part[0],10,ha="right")
+            txt(40,751,heading.strip()[2:],21,'#005c90')
+            for j,b in enumerate(blocks):
+                h,t,eq=b.strip().splitlines()
+                y=696-161*j
+                txt(40,y,h,14,'#005c90')
+                a=txt(40,y-25,"")
+                line=''
+                for token in re.findall(r"[A-Za-z0-9.–]+|.",t):
+                    a.set_text(line+token)
+                    if a.get_window_extent().width*72/f.dpi>501 and token not in "。，、":
+                        a.set_text(line)
+                        y-=17
+                        a=txt(40,y-25,"")
+                        line=""
+                    line+=token
+                a.set_text(line)
+                q=txt(297,696-161*j-112,eq[1:-1],13,ha="center")
+                assert q.get_window_extent().width*72/f.dpi<515
+            for y in [789,556,395,234,65]:
+                f.add_artist(Line2D([40/595,555/595],[y/842]*2,color="#8095a4",lw=.5))
+            txt(40,39,"THESIS_MODEL_RESULTS_CN.md     /     thesis-freeze-v1",9)
+            pdf.savefig(f)
+            plt.close(f)
