@@ -1,0 +1,10 @@
+[sdma] BC s1 done in 6.4s
+[sdma] PPO s1 done in 20.7s, sampled_modes={'P': 2604, 'NONE': 188}, last=[23, [3.278304143348828, 3.414381417687606], [0, 115, 0]]
+[sdma] BC s2 done in 1.7s
+[sdma] PPO s2 done in 20.3s, sampled_modes={'P': 2596, 'NONE': 195}, last=[23, [3.3091114614862662, 3.4864358213516016], [0, 114, 0]]
+[sdma] BC s3 done in 1.7s
+[sdma] PPO s3 done in 26.8s, sampled_modes={'P': 2602, 'NONE': 192}, last=[23, [3.396008415017258, 3.513479484412262], [0, 115, 0]]
+[sdma] BC s4 done in 1.6s
+[sdma] PPO s4 done in 19.0s, sampled_modes={'P': 2607, 'NONE': 186}, last=[23, [3.5280534650606405, 3.4749416411811094], [0, 114, 0]]
+[sdma] BC s5 done in 1.7s
+[sdma] PPO s5 done in 19.1s, sampled_modes={'P': 2557, 'NONE': 238}, last=[23, [3.343883099289512, 3.4296996493844745], [0, 115, 0]]

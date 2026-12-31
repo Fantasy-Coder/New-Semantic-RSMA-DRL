@@ -1,0 +1,10 @@
+[switch] BC s1 done in 6.2s
+[switch] PPO s1 done in 18.0s, sampled_modes={'C': 1942, 'P': 755}, last=[23, [4.4150968506389665, 4.4422127455842695], [73, 39, 0]]
+[switch] BC s2 done in 1.7s
+[switch] PPO s2 done in 17.3s, sampled_modes={'P': 704, 'C': 1995}, last=[23, [4.405911003141587, 4.416024869357141], [87, 29, 0]]
+[switch] BC s3 done in 1.9s
+[switch] PPO s3 done in 24.2s, sampled_modes={'C': 2012, 'P': 677}, last=[23, [4.343874264299296, 4.448840838199247], [82, 30, 0]]
+[switch] BC s4 done in 1.9s
+[switch] PPO s4 done in 16.5s, sampled_modes={'C': 1847, 'P': 855}, last=[23, [4.403013632588027, 4.453095994907964], [69, 45, 0]]
+[switch] BC s5 done in 1.7s
+[switch] PPO s5 done in 17.0s, sampled_modes={'P': 776, 'C': 1928}, last=[23, [4.386730122553022, 4.44078952172851], [80, 34, 0]]

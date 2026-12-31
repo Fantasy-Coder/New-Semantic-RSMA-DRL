@@ -1,0 +1,10 @@
+[full_lvl4] BC s1 done in 10.0s
+[full_lvl4] PPO s1 done in 19.6s, sampled_modes={'P': 803, 'C': 1390, 'M': 619}, last=[23, [3.3192906337092314, 3.5198262843482495], [52, 34, 30]]
+[full_lvl4] BC s2 done in 1.7s
+[full_lvl4] PPO s2 done in 16.8s, sampled_modes={'P': 748, 'C': 1564, 'M': 504, 'NONE': 1}, last=[23, [3.4476679090401166, 3.4590380034867896], [68, 32, 15]]
+[full_lvl4] BC s3 done in 1.9s
+[full_lvl4] PPO s3 done in 16.5s, sampled_modes={'C': 1488, 'P': 748, 'M': 575}, last=[23, [3.3886563795217044, 3.4916661659179518], [57, 37, 23]]
+[full_lvl4] BC s4 done in 1.6s
+[full_lvl4] PPO s4 done in 16.1s, sampled_modes={'M': 696, 'P': 824, 'C': 1293}, last=[23, [3.3119231542916343, 3.4462010083194694], [55, 32, 31]]
+[full_lvl4] BC s5 done in 1.6s
+[full_lvl4] PPO s5 done in 15.9s, sampled_modes={'P': 802, 'M': 588, 'C': 1420}, last=[23, [3.417539899125265, 3.5179213469582957], [50, 39, 27]]
