@@ -1,0 +1,58 @@
+{
+  "late": {
+    "original": {
+      "n": 1434,
+      "done": 1432,
+      "two": 1280,
+      "decode": 2
+    },
+    "perfect": {
+      "n": 1434,
+      "done": 1434,
+      "two": 1312
+    },
+    "pairs": {
+      "(True, True)": 1432,
+      "(False, True)": 2
+    }
+  },
+  "early": {
+    "original": {
+      "n": 1434,
+      "done": 1434,
+      "two": 1422
+    },
+    "perfect": {
+      "n": 1434,
+      "done": 1434,
+      "two": 1431
+    },
+    "pairs": {
+      "(True, True)": 1434
+    }
+  },
+  "37_SS": {
+    "n": 13452,
+    "done": 13420,
+    "two": 12009,
+    "decode": 28,
+    "unscheduled": 3,
+    "partial": 1
+  },
+  "37_SF": {
+    "n": 13452,
+    "done": 12452,
+    "two": 9559,
+    "decode": 950,
+    "unscheduled": 42,
+    "partial": 8
+  },
+  "37_FF": {
+    "n": 13452,
+    "done": 13417,
+    "two": 11776,
+    "decode": 25,
+    "unscheduled": 9,
+    "partial": 1
+  }
+}
