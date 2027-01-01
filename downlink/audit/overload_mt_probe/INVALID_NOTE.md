@@ -1,0 +1,1 @@
+历史简化莱斯时变信道结果。四天线只对照了 joint_screen.channel，不能并入冻结 microMix 或解释为单变量降天线实验。统一结果改见 ../overload_micro_dev37/report.md。
