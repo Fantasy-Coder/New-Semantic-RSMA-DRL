@@ -2,8 +2,12 @@
 from collections import Counter
 import json
 import zipfile
-from data_access import ROOT, REV, META, checksum
-from index_sources import SPLIT
+if __package__:
+    from .data_access import ROOT, REV, META, checksum
+    from .index_sources import SPLIT
+else:
+    from data_access import ROOT, REV, META, checksum
+    from index_sources import SPLIT
 
 
 def require(ok, message):

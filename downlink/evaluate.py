@@ -6,7 +6,7 @@ import cv2
 from sklearn.ensemble import ExtraTreesRegressor
 from threadpoolctl import threadpool_limits
 from .joint_screen import ROOT, load, score, channel, phy
-from .final_probe import candidates,actions,step
+from .action_space import candidates,actions,step
 
 POL={'A':('CPM',(1,2)), 'B':('CPM',(4,)), 'C':('CPM',(1,)),
      'D':('CPM',(2,)), 'E':('P',(1,2)), 'F':('CP',(1,2))}

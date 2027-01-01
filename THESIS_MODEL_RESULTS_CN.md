@@ -4,13 +4,13 @@
 
 **论文实验冻结版 `thesis-freeze-v1`**，分支 `probe/urllc-joint-dev`。以 `4006e80` 为联合评价前的回退点，`6d774e8` 为单帧原型，`bdc2117` 保存完整开发集代码和原始数据。本次只整理既有成果，正式停止新增实验和训练，保留原建模、算法、奖励、权重与历史标签。
 
-正文依次讨论分级语义、RSMA 同槽公私叠加、学习型快速求解及截止保护。**第 6.1–6.3 节的 37 场景表用于主结论，第 10.1 节为同训练流程的多址对照，第 10.3 节为 37 场景短包确认，第 7、11 节用于开发集可靠性与时延边界**。第 6.3(a) 为开发对照，第 6.4 为本地辅助诊断。不同表的毫秒数、交付率和效用不得拼成一行。
+正文依次讨论分级语义、RSMA 同槽公私叠加、学习型快速求解及截止保护。**第 6.1–6.3 节的 37 场景表用于主结论，第 10.1 节为同训练流程的多址对照，第 10.3 节为 37 场景短包确认，第 7、11 节用于开发集可靠性与时延边界**。第 6.3(a) 为开发对照，原第 6.4 为未纳入封板证据的本地诊断，整理版已移除。不同表的毫秒数、交付率和效用不得拼成一行。
 
 **核心结论**：37 场景上，分级语义（`NoFB-Rel`）配合数学搜索比经 5 cm 量化后再无损压缩的二维点集（`Full-2D-zlib`）提高全局 IoU **4.3198 pp**。独立训练的完整学习方案（`full_nofb`）相比 `Switch` 提高驾驶效用 **+0.11318**（已乘 100，28 胜 2 平 7 负），全局 IoU **+0.24854 pp**，近场 IoU **+0.25048 pp**，代价是中位决策耗时多 **0.253 ms**。完整方案与数学搜索的效用差异未达统计显著（`+0.0111 [-0.0126, +0.0347]`），原实现中位耗时缩短至约 **1/6.82**（五车约 **1/65.8**）。目前无法将上述收益全部归因于 PPO 微调本身。末槽字典序保护（`lexico_s5`）使五槽关键需求交付率从 **96.97%** 升至 **99.76%**（13,420/13,452），但该数字未计入 CPU 决策与协议处理时间。
 
 ## 系统建模与图表导读
 
-下列三页概览与图表册共用同一份公式。第 1–7 节保留实验版本、完整推导、参数及逐项对照。[图表册](output/pdf/RSMA_V2X_Figures_CN.pdf) · [独立插图与三线表](paper/figures/README.md)
+下列三页概览与图表册共用同一份公式。第 1–7 节保留实验版本、完整推导、参数及逐项对照。[图表与图例说明](paper/figures/FIGURES_GUIDE_CN.md) · [独立插图与三线表](paper/figures/README.md)
 
 ### M1　从车路协同感知到五槽决策
 
@@ -72,14 +72,13 @@ $$T_t=\sum_{i=1}^t(\tau_i^{\mathrm{CPU}}+1\,\mathrm{ms}),\qquad \widehat p_{\mat
 
 | 证据用途 | Git 定位 | 关键代码与原始记录 |
 | :--- | :--- | :--- |
-| 主求解器开发集冻结 | `solver-dev6-v1` · `0ee977a` | [dev6](downlink/dev6.py)、[权重清单](downlink/audit/dev6/manifest.json)、[逐槽数据](downlink/audit/dev6/rows.json) |
-| 统一 37 场景 A/B/C 表 | `rsma-unified37-qos-v1` · `70e01ae`，结果 `a2c88ac` | [入口](downlink/unified_final37.py)、[报告](downlink/audit/unified_final37/report.txt)、[汇总](downlink/audit/unified_final37/summary.json)、[A/B 记录](downlink/audit/unified_final37/part_ab_records.json)、[C 记录](downlink/audit/unified_final37/part_c_records.json) |
-| 六种子联合消融（开发集） | `joint-dev6-v1` · `19c8365` | [训练入口](downlink/joint_dev6.py)、[开发报告](downlink/audit/joint_dev6/report.md)、[哈希清单](downlink/audit/joint_dev6/manifest.json)、[断点](CHECKPOINT_JOINT_DEV6.md) |
-| 四组联合消融（37 场景） | `joint37-v1` · `75ba776` | [评价入口](downlink/joint37.py)、[汇总程序](downlink/joint37_report.py)、[报告](downlink/audit/joint37/report.md)、[数据](downlink/audit/joint37/summary.json) |
-| 候选生成与择优诊断 | 本地辅助材料，未随标签提交 | `downlink/audit/ppo_loss_decomp_v2/`，仅供第 6.4 节解释，不作主表证据 |
+| 主求解器开发集冻结 | `solver-dev6-v1` · `0ee977a` | [dev6](downlink/03_experiments/dev6.py)、[权重清单](downlink/audit/dev6/manifest.json)、[逐槽数据](downlink/audit/dev6/rows.json) |
+| 统一 37 场景 A/B/C 表 | `rsma-unified37-qos-v1` · `70e01ae`，结果 `a2c88ac` | [入口](downlink/03_experiments/unified_final37.py)、[报告](downlink/audit/unified_final37/report.txt)、[汇总](downlink/audit/unified_final37/summary.json)、[A/B 记录](downlink/audit/unified_final37/part_ab_records.json)、[C 记录](downlink/audit/unified_final37/part_c_records.json) |
+| 六种子联合消融（开发集） | `joint-dev6-v1` · `19c8365` | [训练入口](downlink/03_experiments/joint_dev6.py)、[开发报告](downlink/audit/joint_dev6/report.md)、[哈希清单](downlink/audit/joint_dev6/manifest.json)、[断点](CHECKPOINT_JOINT_DEV6.md) |
+| 四组联合消融（37 场景） | `joint37-v1` · `75ba776` | [评价入口](downlink/03_experiments/joint37.py)、[汇总程序](downlink/03_experiments/joint37_report.py)、[报告](downlink/audit/joint37/report.md)、[数据](downlink/audit/joint37/summary.json) |
 | 开发集限时时延与短包重评 | `07c8943`、`32f892d` | [时延说明](downlink/audit/deadline3/README.md)、[时延报告](downlink/audit/deadline3/report.md)、[短包报告](downlink/audit/fbl_reval_dev/report.md)、[短包数据](downlink/audit/fbl_reval_dev/summary.json) |
-| URLLC 联合评价原型（第 50 帧） | `6d774e8` | [探针预案](downlink/audit/urllc_joint_dev/PLAN.md)、[代码](downlink/urllc_joint_dev.py)、[报告](downlink/audit/urllc_joint_dev/report.md)、[数据](downlink/audit/urllc_joint_dev/summary.json) |
-| 完整开发集 URLLC 联合评价 | `bdc2117` | [脚本](downlink/urllc_joint_dev6.py)、[原始轨迹](downlink/audit/urllc_joint_dev6/raw.json.gz)、[报告](downlink/audit/urllc_joint_dev6/report.md)、[汇总](downlink/audit/urllc_joint_dev6/summary.json) |
+| URLLC 联合评价原型（第 50 帧） | `6d774e8` | [探针预案](downlink/audit/urllc_joint_dev/PLAN.md)、[代码](downlink/04_reliability/urllc_joint_dev.py)、[报告](downlink/audit/urllc_joint_dev/report.md)、[数据](downlink/audit/urllc_joint_dev/summary.json) |
+| 完整开发集 URLLC 联合评价 | `bdc2117` | [脚本](downlink/04_reliability/urllc_joint_dev6.py)、[原始轨迹](downlink/audit/urllc_joint_dev6/raw.json.gz)、[报告](downlink/audit/urllc_joint_dev6/report.md)、[汇总](downlink/audit/urllc_joint_dev6/summary.json) |
 
 ### 1.2 数据集与统计检验规范
 
@@ -102,7 +101,7 @@ $$
 
 ### 2.1 目标关联与 BEV 重建
 
-1. [目标构建](downlink/joint_screen.py)使用标注做理想关联，仅保留路侧点云数 $\ge 3$ 的目标，且车辆到目标中心距离满足 $2.5 < d_{uk} < 36\text{ m}$。路侧二维点集记为 $R_k$，车辆 $u$ 本地观测点集记为 $P_{uk}$。
+1. [目标构建](downlink/01_model/joint_screen.py)使用标注做理想关联，仅保留路侧点云数 $\ge 3$ 的目标，且车辆到目标中心距离满足 $2.5 < d_{uk} < 36\text{ m}$。路侧二维点集记为 $R_k$，车辆 $u$ 本地观测点集记为 $P_{uk}$。
 2. 对点集拟合二维最小外接矩形（`cv2.minAreaRect`），渲染至 $256\times 256$、像素分辨率 $\Delta = 0.25\text{ m}$ 的 BEV 栅格（覆盖 $[-32, 32]\times[-32, 32]\text{ m}$）。由于矩形是凸集，量化前用凸包 $\operatorname{conv}(R_k)$ 替代 $R_k$ 不改变包含 $P_{uk}\cup R_k$ 的最小外接矩形集合。
 3. 评价指标使用真实重建结果与真值掩码 $G$ 的交并比：
 $$
@@ -124,7 +123,7 @@ $$
 
 ### 2.3 运动相关性与关键需求定义
 
-[运动相关性](downlink/audit_motion.py)利用前一帧与当前帧（帧间隔 $0.2\text{ s}$）标注轨迹估计目标相对速度 $v_{uk}\in\mathbb R^2$，结合当前相对位置 $d_{uk}\in\mathbb R^2$ 计算未来 $2\text{ s}$ 内最小预测距离 $b_{uk}$：
+[运动相关性](downlink/01_model/audit_motion.py)利用前一帧与当前帧（帧间隔 $0.2\text{ s}$）标注轨迹估计目标相对速度 $v_{uk}\in\mathbb R^2$，结合当前相对位置 $d_{uk}\in\mathbb R^2$ 计算未来 $2\text{ s}$ 内最小预测距离 $b_{uk}$：
 $$
 \tau_{uk}^* = \operatorname{clip}\!\left(-\frac{d_{uk}^\top v_{uk}}{\max(\|v_{uk}\|^2,\,10^{-9})},\,0,\,2\right),\qquad
 b_{uk} = \|d_{uk} + \tau_{uk}^* v_{uk}\|_2,\qquad
@@ -134,7 +133,7 @@ $$
 
 ### 2.4 在线收益预测器（ExtraTrees）
 
-[step2a](downlink/step2a.py) 与 [stage3_step1_fixed](downlink/stage3_step1_fixed.py) 采用 `ExtraTreesRegressor`（`n_estimators=40, min_samples_leaf=8, random_state=0`），仅在场景 $\{15,26,39\}$ 上拟合相对框背景的边际 IoU 增量 $y_{uk}(j) = I_{uk}(j) - I_{uk}(0)$。
+[step2a](downlink/01_model/step2a.py) 与 [stage3_step1_fixed](downlink/01_model/stage3_step1_fixed.py) 采用 `ExtraTreesRegressor`（`n_estimators=40, min_samples_leaf=8, random_state=0`），仅在场景 $\{15,26,39\}$ 上拟合相对框背景的边际 IoU 增量 $y_{uk}(j) = I_{uk}(j) - I_{uk}(0)$。
 - **NoFB 特征（6 维，冻结主方案使用）**：路侧点数、框宽 $w$、框高 $v$、凸包顶点数、目标质心到车辆距离、目标质心到 RSU 距离。
 - **FB 特征（7 维，对照用）**：在上述 6 维外增加车辆本地观测点数分桶（需额外车端反馈比特）。
 
@@ -173,7 +172,7 @@ $$
 $$
 \hat G = \sqrt{1-e}\,G + \sqrt{e}\,D Z,
 $$
-其中 $D$ 为大尺度幅度增益对角阵，$Z$ 为标准复高斯扰动。正式轨迹使用 [make_block_fading_slots](downlink/stage2_joint_eval.py#L26) 返回的后验函数。令 $g_u$ 为计入路径损耗与阴影的大尺度幅度，$K_u$ 为线性莱斯因子，LOS 取 4，NLOS 取 0。按代码的行信道约定，单位范数导向矢量为 $\mathbf a$，四天线先验均值与单分量方差为
+其中 $D$ 为大尺度幅度增益对角阵，$Z$ 为标准复高斯扰动。正式轨迹使用 [make_block_fading_slots](downlink/01_model/stage2_joint_eval.py#L26) 返回的后验函数。令 $g_u$ 为计入路径损耗与阴影的大尺度幅度，$K_u$ 为线性莱斯因子，LOS 取 4，NLOS 取 0。按代码的行信道约定，单位范数导向矢量为 $\mathbf a$，四天线先验均值与单分量方差为
 $$
 \mu_u=2g_u\sqrt{K_u/(1+K_u)}\,\mathbf a(\theta_u),\qquad v_u=g_u^2/(1+K_u).
 $$
@@ -219,7 +218,6 @@ $$
 
 **公共流接收协议假设**　公共码字可以由多辆车解码。冻结实验仅让调度器指定的车–目标对更新分片缓存。仿真通过 `items` 传递这份映射，假设接收端已知且可靠。每片 48 bit 头由目标与等级、载荷偏移、片长三个 16 bit 字段组成，不含车辆名单。控制面名单、共享目标编号的建立和 ACK 的传输开销及其差错均未建模。分片定位须包含偏移，同一目标同一级在同一公共包内可能具有多个起始偏移。只有成功接收且完整的记录才能更新语义等级。见 `step2a.wire`、`stage3_step1_fixed.step_rsma_ledger` 与第 10.4 节。该机制不提供保密性。
 
-
 - **三种发送模式**：`C`（纯公共流，$\alpha=1,\mathcal S=\emptyset$）、`P`（纯私有流，$\alpha=0,\mathcal S\ne\emptyset$）、`M`（同槽公私叠加，$\alpha\in(0,1),\mathcal S\ne\emptyset$）。
 - **装包约束与排序**：公共流预算受限于所有目标接收车中最小规划容量 $\hat B_c = \min_u \hat B_{u,c}$；私有流预算为对应车 $\hat B_{u,p}$。每条激活流按字节装载：
 $$
@@ -232,13 +230,13 @@ $$
 
 ### 5.1 数学参考、多址基线与强启发式
 
-- **数学搜索（RSMA）**：[step2a_kernels](downlink/step2a_kernels.py) 枚举允许模式与用户子集，构造近似功率网格并经统一装包器择优。所有正式冻结实验固定 `legacy8=False`（排除旧版 8 个附加混合候选）。
+- **数学搜索（RSMA）**：[step2a_kernels](downlink/01_model/step2a_kernels.py) 枚举允许模式与用户子集，构造近似功率网格并经统一装包器择优。所有正式冻结实验固定 `legacy8=False`（排除旧版 8 个附加混合候选）。
 - **多址对比基线**：`OMA-TDMA`（仅单用户时分私有流）、`SDMA`（多用户空间私有流，无公共流）、`NOMA-2U`（双用户功率域 SIC，允许单用户 MRT 回退）、`Common`（纯广播）、`Switch`（每槽可切 `C` 或 `P`，**禁止同槽 `M`**，直接衡量公私叠加的边际价值）。
 - **强启发式 `heur95_K5r`**：基于规则选取至多 5 个候选（`C` + 高相关/高收益用户组合），混合流固定高公共功率比例 $\alpha=0.95$ 与等分私有功率，支持同套局部细化。
 
 ### 5.2 条件自回归策略网络与 12 维特征
 
-[hppo_gae](downlink/hppo_gae.py) 的 `Policy`（隐藏宽度 32，激活函数 `Tanh`）接收 padded 至 5 车的节点特征 $X\in\mathbb R^{5\times 12}$ 与归一化信道相关性矩阵 $C_{ij}=|\tilde h_i^H \tilde h_j|$（对角置零）：
+[hppo_gae](downlink/02_learning/hppo_gae.py) 的 `Policy`（隐藏宽度 32，激活函数 `Tanh`）接收 padded 至 5 车的节点特征 $X\in\mathbb R^{5\times 12}$ 与归一化信道相关性矩阵 $C_{ij}=|\tilde h_i^H \tilde h_j|$（对角置零）：
 
 | 维序号 | 特征含义（`step2b.py:40-46`） | 归一化 / 计算公式 |
 | :---: | :--- | :--- |
@@ -268,12 +266,12 @@ $$
 
 ### 5.3 行为克隆（BC）初始化与配对 PPO 微调
 
-1. **BC 行为克隆**（[bc_hppo](downlink/bc_hppo.py)）：在 35 个训练快照上离线运行数学教师生成示范，用 `Adam(lr=0.003, batch=128, epochs=50)` 最小化：
+1. **BC 行为克隆**（[bc_hppo](downlink/02_learning/bc_hppo.py)）：在 35 个训练快照上离线运行数学教师生成示范，用 `Adam(lr=0.003, batch=128, epochs=50)` 最小化：
 $$
 \mathcal L_{\mathrm{BC}} = \mathcal L_{\mathrm{CE}}(\ell_{\mathrm{mode}}, m^*) + \mathbf1[m^*\ne C]\,\mathcal L_{\mathrm{CE}}(\ell_{\mathrm{group}}, \mathcal S^*) + \frac{0.35}{B}\sum_{b=1}^{B}\left\| M(a_b^*)\odot \operatorname{SmoothL1}(\mu_b, z_b^*) \right\|_1,
 $$
   其中掩码 $M(a)$ 仅激活混合流的 $z_0$ 和 $|\mathcal S|>1$ 时被选中用户的 $z_i$。部署阶段绝不查询教师。
-2. **配对 PPO 微调**（[watch12](downlink/watch12.py)）：为消除低样本数下从零价值头方差过大的问题，最终方案采用无价值头的**配对回报优势（paired rollout advantage）**。在同一状态 $s_t$ 同时执行采样后缀轨迹与贪心参考后缀轨迹，优势与裁剪代理目标为：
+2. **配对 PPO 微调**（[watch12](downlink/02_learning/watch12.py)）：为消除低样本数下从零价值头方差过大的问题，最终方案采用无价值头的**配对回报优势（paired rollout advantage）**。在同一状态 $s_t$ 同时执行采样后缀轨迹与贪心参考后缀轨迹，优势与裁剪代理目标为：
 $$
 A_t^{\mathrm{raw}} = 10\sum_{\tau=t}^{5}\!\left(U_\tau^{\mathrm{sample}} - U_\tau^{\mathrm{ref}}\right),\qquad
 A_t = \frac{A_t^{\mathrm{raw}} - \bar A}{\operatorname{std}(A^{\mathrm{raw}}) + 10^{-6}},
@@ -295,8 +293,8 @@ $$
 $$
 \arg\max_{a}\ \bigl(\text{预期完成的关键框数},\ \text{预期驾驶效用增益},\ \text{残片推进进度}\bigr),
 $$
-  初选按上述字典序。保护生效时，[功率细化](downlink/alpha_local.py#L5) 在两个备选功率间按常规收益与进度选优，再由[保护逻辑](downlink/qos_lexico_dev.py#L196)检查预计完成的关键基础框数不低于初选。不能推断三档联合字典序全局最优。优先计数仅含本槽完成的一级框，事后业务交付也接受完整凸包。`orig` 组不启用此规则。
-- **四组联合消融独立训练控制**（[joint_ablation_p1_fix](downlink/joint_ablation_p1_fix.py)、[joint_dev6](downlink/joint_dev6.py)）：`full_nofb`、`switch`、`sdma`、`full_lvl4` 分别生成各自匹配的教师示范并独立执行 BC+PPO（6 种子）；`Switch` 仅允许 `C/P`（`dual_tx=0`），`SDMA` 仅允许私有流（最多 5 个不同私有候选，无公共回退），`full_lvl4` 初始选择与功率细化**全程严格锁定等级 4**（已修复早期 `p1` 脚本中 `refine()` 混入等级 1/2 框/凸包的 P0 污染 bug）。
+  初选按上述字典序。保护生效时，[功率细化](downlink/02_learning/alpha_local.py#L5) 在两个备选功率间按常规收益与进度选优，再由[保护逻辑](downlink/04_reliability/qos_lexico_dev.py#L196)检查预计完成的关键基础框数不低于初选。不能推断三档联合字典序全局最优。优先计数仅含本槽完成的一级框，事后业务交付也接受完整凸包。`orig` 组不启用此规则。
+- **四组联合消融独立训练控制**（[joint_ablation_p1_fix](downlink/03_experiments/joint_ablation_p1_fix.py)、[joint_dev6](downlink/03_experiments/joint_dev6.py)）：`full_nofb`、`switch`、`sdma`、`full_lvl4` 分别生成各自匹配的教师示范并独立执行 BC+PPO（6 种子）；`Switch` 仅允许 `C/P`（`dual_tx=0`），`SDMA` 仅允许私有流（最多 5 个不同私有候选，无公共回退），`full_lvl4` 初始选择与功率细化**全程严格锁定等级 4**（已修复早期 `p1` 脚本中 `refine()` 混入等级 1/2 框/凸包的 P0 污染 bug）。
 
 ## 6　正式实验结果汇编
 
@@ -380,29 +378,11 @@ $$
   - `full_nofb - sdma`：`100J` **`+0.84342 [+0.63908, +1.04776]`**（36/0/1）；全局 `+2.60908 pp`（37/0/0）；近场 `+1.81004 pp`（33/0/4）；交付 `+3.44467 pp`。
   - `full_nofb - full_lvl4`：`100J` **`+1.43387 [+1.16318, +1.70457]`**（36/0/1）；全局 `+4.51608 pp`（36/0/1）；近场 `+2.38904 pp`（32/0/5）；交付 `+15.14503 pp`。
 
-### 6.4 诊断实验：候选生成损失 vs 在线择优损失分解（`ppo_loss_decomp_v2`）
-
-在 21 开发场景（3,150 时隙、3,027 活跃状态、6 种子）上启用 `dv.single()` 并逐槽对账 `dev6/rows.json['bc_K5r']`（`max|Δ100J|=0.000e+00`，0 比特差异）。定义有限联合参考候选池最优效用 $U_{\mathrm{union}}^*$（`BC Top-4 ∪ PPO Top-4 ∪ Common`）、自身候选池最优效用 $U_{\mathrm{set}}^*$ 与实际在线选中效用 $U_{\mathrm{online}}$，则：
-$$
-L_{\mathrm{tot}} = U_{\mathrm{union}}^* - U_{\mathrm{online}} = \underbrace{(U_{\mathrm{union}}^* - U_{\mathrm{set}}^*)}_{L_{\mathrm{gen}}\text{ 候选生成损失}} + \underbrace{(U_{\mathrm{set}}^* - U_{\mathrm{online}})}_{L_{\mathrm{sel}}\text{ 在线择优损失}}.
-$$
-
-| 指标（`K5_no_ref`） | BC | PPO (`pair_v2`) | 结论 |
-| :--- | ---: | ---: | :--- |
-| `U_union*` / `U_set*` / `U_online` | 5.1649 / 5.1520 / 5.0270 | 5.1649 / 5.1524 / 5.0241 | 差距主要在择优端 |
-| `L_gen`（占比） | 0.0129（9.4%） | 0.0125（8.9%） | 候选生成已接近饱和 |
-| `L_sel`（占比） | **0.1250（90.6%）** | **0.1283（91.1%）** | 占总损失九成以上 |
-| 真正候选集合召回率（`eps=1e-9` / `1e-2`） | **87.35%** / **90.35%** | **88.77%** / **91.05%** | 修正了此前误将命中率当召回率的口径 |
-| 在线最终命中联合最优率（`eps=1e-9`） | 41.39% | 42.02% | 含在线预测器与短视择优误差 |
-| `refine()` 净增量（`ΔU_set*` / `ΔU_on`） | +0.0092 / +0.0023（1147/713） | +0.0128 / +0.0092（1221/695） | 细化对 PPO 有正向辅助 |
-
-该诊断解释了为何继续盲目扩训 PPO 或扩大候选预算对提升整体性能的边际收益极小：候选集合已能覆盖近九成参考最优，超过九成差距位于在线择优环节（含不完美预测 $\hat y$、单槽短视与功率边界估计）。
-
 ## 7　计算时延、截止违约与有限码长（FBL）边界
 
 ### 7.1 串行 CPU + 空口截止评估（`deadline3`，开发集 21 场景）
 
-经 [等价审计](downlink/stage25_equiv_audit.py) 验证加速实现与原实现在开发集 `orig` / `lexico_s5` 各 11,025 槽零离散差异、零容量漏抓、`max|ΔU|=0`。在单线程 CPU、`batch=1` 下进行 3 轮交错计时（含首槽编码至线序封装，不含传感、检测、反馈、解码与排队）。第 $t$ 槽串行完成时刻 $T_t$、截止效用 $J_D$ 与时间平均积分效用为：
+经 [等价审计](downlink/05_runtime/stage25_equiv_audit.py) 验证加速实现与原实现在开发集 `orig` / `lexico_s5` 各 11,025 槽零离散差异、零容量漏抓、`max|ΔU|=0`。在单线程 CPU、`batch=1` 下进行 3 轮交错计时（含首槽编码至线序封装，不含传感、检测、反馈、解码与排队）。第 $t$ 槽串行完成时刻 $T_t$、截止效用 $J_D$ 与时间平均积分效用为：
 $$
 T_t=\sum_{i=1}^t(c_i+1\,\mathrm{ms}),\qquad
 \ell(D)=\max\bigl(\{0\}\cup\{t:T_t\le D\}\bigr),\qquad J_D=U_{\ell(D)},\qquad
@@ -629,7 +609,7 @@ RSU 发射天线数为 $M_t = 4$，现有 37 个留出场景自然覆盖 $M \in 
 
 ### 10.6 固定五车的阵列规模敏感性
 
-脚本 `downlink/overload_mt_probe.py`，数据 `downlink/audit/overload_micro_dev37/summary.json`。只评价已查看的 7 个五车场景。统一加载器读取 37 场景并构造未使用的四级辅助预测器，实际求解只用原冻结语义预测器。四天线全 175 个信道槽及后验样本与 a.slots 相同，五方法 875 个动作、波束、接收状态和账本哈希逐槽对账通过。保持总功率，保留前若干天线及其对应后验样本。旧 overload_mt_probe 目录的简化信道不能合并。
+脚本 `downlink/90_history/overload_mt_probe.py`，数据 `downlink/audit/overload_micro_dev37/summary.json`。只评价已查看的 7 个五车场景。统一加载器读取 37 场景并构造未使用的四级辅助预测器，实际求解只用原冻结语义预测器。四天线全 175 个信道槽及后验样本与 a.slots 相同，五方法 875 个动作、波束、接收状态和账本哈希逐槽对账通过。保持总功率，保留前若干天线及其对应后验样本。旧 overload_mt_probe 目录的简化信道不能合并。
 
 - 场景数：`7` 个 5 车确认场景（`[33, 35, 37, 41, 48, 64, 85]`），共 `35` 个快照（每快照 5 槽，`175` 槽/方案/`Mt`）。
 - 物理层：`dv.single()` 冻结 `PT` / `N` / `RES`，冻结 microMix 块衰落，按前 Mt 列截取同一信道及后验样本。四天线 875 槽与原生 a.slots 和 search 逐槽哈希一致。香农、常规装包、数学搜索，非 URLLC 测试。
@@ -727,7 +707,7 @@ $$\widehat P_{\rm vio}\lesssim 1-\frac{\sum_i I_i}{N}
 
 运行 python -B -m downlink.urllc_region_dev。summary.json 保存输入 SHA-256、六种子逐槽结果和所有策略五轮反馈敏感性。air 的索引 0–5 为种子、6 为合计；cpu 键尾 0/1 为原版/加速版；ack 顺序 0/0.2/0.5 ms；count 顺序按上文账本。代码依据为 fbl_reval_dev.py、urllc_joint_dev6.py、stage3a_deadline_eval.py、two_stage_dev.py。原型不含感知前处理、排队和实际硬件译码。未使用留出集。
 
-[矢量图 PDF](downlink/audit/urllc_region_dev/region.pdf) · [离线计算脚本](downlink/urllc_region_dev.py) · [逐种子与逐轮统计](downlink/audit/urllc_region_dev/summary.json) · [原型五轮计时](downlink/audit/joint_speed_dev/report.md) · [重叠上界](downlink/audit/overlap10_dev/report.md)
+[矢量图 PDF](downlink/audit/urllc_region_dev/region.pdf) · [离线计算脚本](downlink/04_reliability/urllc_region_dev.py) · [逐种子与逐轮统计](downlink/audit/urllc_region_dev/summary.json) · [原型五轮计时](downlink/audit/joint_speed_dev/report.md) · [重叠上界](downlink/audit/overlap10_dev/report.md)
 
 ### 11.6　如何解释处理时延预算
 

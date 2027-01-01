@@ -27,9 +27,9 @@ git -C ../rsma-recovered rev-parse 'rsma-unified37-qos-v1^{commit}'
 |---|---|
 | 统一结果、配对差、分种子结果 | [主报告](downlink/audit/unified_final37/report.txt) · [运行日志（UTF-16）](downlink/audit/unified_final37/run.log) · [汇总](downlink/audit/unified_final37/summary.json) |
 | 37 场景原始数据 | [接入与语义逐快照记录](downlink/audit/unified_final37/part_ab_records.json) · [求解器及 QoS 逐快照、逐种子记录](downlink/audit/unified_final37/part_c_records.json) |
-| 评估和训练边界 | [统一入口](downlink/unified_final37.py) · [场景顺序](downlink/audit/watch04/plan.json) · [开发冻结说明](downlink/audit/dev6/FREEZE.md) · [模型与输入 SHA-256](downlink/audit/dev6/manifest.json) |
-| 目标及调度逻辑 | [效用实现](downlink/driving_objective.py) · [关键需求](downlink/qos_screen.py) · [末槽选择与执行](downlink/qos_lexico_dev.py) · [功率细化](downlink/alpha_local.py) |
-| 开发集专审 | [代码](downlink/math_and_latency_audit_dev.py) · [报告](downlink/audit/math_and_latency_audit_dev/report.txt) · [原始统计](downlink/audit/math_and_latency_audit_dev/summary.json) |
+| 评估和训练边界 | [统一入口](downlink/03_experiments/unified_final37.py) · [场景顺序](downlink/audit/watch04/plan.json) · [开发冻结说明](downlink/audit/dev6/FREEZE.md) · [模型与输入 SHA-256](downlink/audit/dev6/manifest.json) |
+| 目标及调度逻辑 | [效用实现](downlink/01_model/driving_objective.py) · [关键需求](downlink/04_reliability/qos_screen.py) · [末槽选择与执行](downlink/04_reliability/qos_lexico_dev.py) · [功率细化](downlink/02_learning/alpha_local.py) |
+| 开发集专审 | [代码](downlink/06_checks/math_and_latency_audit_dev.py) · [报告](downlink/audit/math_and_latency_audit_dev/report.txt) · [原始统计](downlink/audit/math_and_latency_audit_dev/summary.json) |
 
 仅查结果无须恢复运行环境。归档时已逐一校验 manifest 中 12 份权重的工作区和 Git 内容，以及 2 份本地输入缓存。完整重放还需要 `external/v2x-sim/` 下的 V2X-Sim 原始数据、索引、分片、帧表、标注与缓存，以及匹配依赖。入口为 `python -B -m downlink.unified_final37`，已有报告时会拒绝覆盖。若需重放，请在独立副本中改用空输出目录，保存原报告。不得把早期含 legacy8 的补表、旧版 slack1_override 与此表拼接。
 

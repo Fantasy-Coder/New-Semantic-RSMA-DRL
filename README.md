@@ -1,20 +1,21 @@
 # 面向 RSMA-V2X 网络的语义通信策略研究
 
-**当前可回溯版本 [rsma-unified37-qos-v1](CHECKPOINT_UNIFIED37.md)**，位于 `explore/urllc-qos`。已完成 37 个算法留出场景的统一复核、六种子求解器评估和开发集专项审计。恢复命令、结果索引、限制及后续研究入口见快照记录。
+当前冻结审阅版为 **`thesis-freeze-v2`**（分支 `probe/urllc-fbl-confirm37`，基线提交 `5261b4b`）。已完成 37 个算法留出场景的统一验证、六种子联合消融、独立多址确认（`main_access`）、37 场景有限码长（FBL）确认以及 10 ms 关键语义交付的条件可行域分析。
 
-单台路侧单元向多车下发目标框或凸包。NoFB-Rel 不要求车端额外反馈回波点数。研究驾驶相关感知效用、RSMA 公私流调度、学习辅助的快速求解和截止期内关键记录交付。当前未证明 PPO 独立增益或端到端 URLLC 达标。
+单台路侧单元（RSU）向 2–5 辆车下发目标旋转框或凸包。`NoFB-Rel` 不要求车端额外反馈回波点数；采用 RSMA 同槽公私流叠加、`BC+PPO` 候选生成型快速求解器及末槽字典序 QoS 保护（`lexico_s5`）。
 
-- [主要结果与场景配对区间](downlink/audit/unified_final37/report.txt)
-- [权重、输入缓存散列及环境](downlink/audit/dev6/manifest.json)
-- [开发集数学与计算耗时诊断](downlink/audit/math_and_latency_audit_dev/report.txt)
+## 核心文档与图表入口
+- [数学建模与正式实验总记录](THESIS_MODEL_RESULTS_CN.md)（最权威主文档）
+- [论文图表与图例完整说明手册](paper/figures/FIGURES_GUIDE_CN.md)（PNG 说明，另见[矢量图与图表册](paper/figures/README.md)）
+- [论文初稿框架](THESIS_DRAFT.md)（旧版草稿，待按 v2 同步扩写）
+- [源码目录索引](downlink/README.md)
 
-## 早期方案与数据准备
+## 关键实验结果目录
+- 37 场景主表与 QoS 保护：[downlink/audit/unified_final37/report.txt](downlink/audit/unified_final37/report.txt)
+- 独立多址确认（`main_access`）：[downlink/audit/main_access/report.md](downlink/audit/main_access/report.md)
+- 37 场景 URLLC 联合确认：[downlink/audit/urllc_joint_confirm37/report.md](downlink/audit/urllc_joint_confirm37/report.md)
+- 10 ms 跨层条件可行域：[downlink/audit/urllc_region_dev/report.md](downlink/audit/urllc_region_dev/report.md)
 
-以下保留项目演进记录。早期 D1 的模型与训练状态不适用于当前快照。
-
-- [研究方案与计算预算](downlink/REVIEW.md)
-- [系统模型与求解方法](downlink/MODEL.md)
-- [源码说明与数据准备](downlink/README.md)
-- [数据校验记录](downlink/integrity.json)
-
-本地数据和第三方参考源码放在 `external/`。CPU 环境位于 `envs/rsma_sem/`。两者均不纳入版本控制。
+## 本地环境与外部数据
+- V2X-Sim 2.0 原始数据与第三方参考源码（`coperception`、`Where2comm`）位于 `external/`，不纳入 Git。
+- Python CPU 环境位于 `envs/rsma_sem/`，不纳入 Git。

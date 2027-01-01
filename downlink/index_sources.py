@@ -5,7 +5,10 @@ import io
 import json
 import re
 import zipfile
-from data_access import ROOT, REV, segments
+if __package__:
+    from .data_access import ROOT, REV, segments
+else:
+    from data_access import ROOT, REV, segments
 
 SPLIT=ROOT.parent/"coperception"/"coperception"/"utils"/"v2x_sim_scene_split"
 def records(archive,key):
