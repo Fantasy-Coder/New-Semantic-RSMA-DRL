@@ -7,7 +7,7 @@
 ## 核心文档与图表入口
 - [数学建模与正式实验总记录](THESIS_MODEL_RESULTS_CN.md)（最权威主文档）
 - [论文图表与图例完整说明手册](paper/figures/FIGURES_GUIDE_CN.md)（PNG 说明，另见[矢量图与图表册](paper/figures/README.md)）
-- [论文初稿框架](THESIS_DRAFT.md)（旧版草稿，待按 v2 同步扩写）
+- [中文论文全文初稿](THESIS_FULL_CN.md)（写作中，实验口径以冻结总记录为准）
 - [源码目录索引](downlink/README.md)
 
 ## 关键实验结果目录
